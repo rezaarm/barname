@@ -274,9 +274,9 @@ const saveW=()=>kvSet('active',W).catch(()=>{});
 let ac=null,sched=[],schedOK=false,lastTick=null,wl=null;
 function unlock(){try{if(navigator.audioSession)navigator.audioSession.type=S.settings.loud?'playback':'ambient'}catch(e){}try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=ac||new C();if(ac.state!=='running')ac.resume();const b=ac.createBuffer(1,1,22050),s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(0)}catch(e){}}
 function tone(f,t0,d,g=.6){const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=f;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*.35,t0+.01);v.gain.setValueAtTime(g*.35,t0+d-.03);v.gain.linearRampToValueAtTime(0,t0+d);o.connect(v);v.connect(ac.destination);o.start(t0);o.stop(t0+d+.02);return{o,v}}
-function beep(k){if(!S.settings.sound||!ac)return;try{if(ac.state!=='running')ac.resume();const t=ac.currentTime+.03;if(k==='tick')tone(700,t,.09,.5);else{tone(880,t,.16);tone(880,t+.26,.16);tone(1320,t+.52,.55)}}catch(e){}}
+function beep(k){if(!S.settings.sound||!ac)return;try{if(ac.state!=='running')ac.resume();const t=ac.currentTime+.03;if(k==='tick')tone(700,t,.09,.5);else tone(1040,t,.7)}catch(e){}}
 function cancelSched(){for(const s of sched){try{s.o.stop()}catch(e){}try{s.v.disconnect()}catch(e){}}sched=[];schedOK=false}
-function scheduleRest(){cancelSched();if(!S.settings.sound||!ac||!W||!W.rest)return;try{if(ac.state!=='running')ac.resume();const rem=(W.rest.end-Date.now())/1000;if(rem<=0)return;const t=ac.currentTime+rem;for(const k of [3,2,1])if(rem>k+.2)sched.push(tone(700,t-k,.09,.5));sched.push(tone(880,t,.16),tone(880,t+.26,.16),tone(1320,t+.52,.55));schedOK=true}catch(e){schedOK=false}}
+function scheduleRest(){cancelSched();if(!S.settings.sound||!ac||!W||!W.rest)return;try{if(ac.state!=='running')ac.resume();const rem=(W.rest.end-Date.now())/1000;if(rem<=0)return;const t=ac.currentTime+rem;sched.push(tone(1040,t,.7));schedOK=true}catch(e){schedOK=false}}
 async function wake(){if(!S.settings.wake)return;try{if(navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 function unwake(){try{wl&&wl.release()}catch(e){}wl=null}
 
@@ -370,7 +370,7 @@ function vSettings(){const st=S.settings,sw=k=>`<button class="sw ${st[k]?'on':'
  return `<header class="hd"><p class="kick">دفتر تمرین</p><h1 class="ttl">تنظیمات</h1></header>
  <div class="sec"><h4>گام کم و زیاد کردن وزنه</h4><div class="chips">${[1,1.25,2.5,5].map(v=>`<button class="chip ${st.step===v?'on':''}" data-do="setStep" data-id="${v}">${fa(v)} کیلو</button>`).join('')}</div></div>
  <div class="sec"><h4>صدا و صفحه</h4>
- <div class="li first"><div><b>بوق پایان استراحت</b><small>سه بوق کوتاه در ۳ ثانیه‌ی آخر و یک بوق بلند در پایان</small></div>${sw('sound')}</div>
+ <div class="li first"><div><b>بوق پایان استراحت</b><small>یک بوق در پایان استراحت</small></div>${sw('sound')}</div>
  <div class="li"><div><b>بوق حتی در حالت سایلنت</b><small>روشن باشه، صدا حتی با کلید سایلنت پخش می‌شه، ولی آهنگی که گوش می‌دی ممکنه موقع بوق قطع بشه</small></div>${sw('loud')}</div>
  <div class="li"><div><b>صفحه حین تمرین خاموش نشه</b><small>وقتی صفحه قفل بشه، آیفون نمی‌ذاره بوق پخش بشه</small></div>${sw('wake')}</div>
  <div class="li"><div><b>امتحان صدا</b><small>صدای گوشی رو بالا ببر و امتحان کن</small></div><button class="btn sm" data-do="testSound">پخش بوق</button></div></div>
@@ -436,7 +436,7 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
 
 /* quick rest timer (exercise sheet) */
 let QT=null;
-function schedQT(){cancelSched();if(!QT||!S.settings.sound||!ac)return;try{if(ac.state!=='running')ac.resume();const rem=(QT.end-Date.now())/1000;if(rem<=0)return;const t=ac.currentTime+rem;for(const k of [3,2,1])if(rem>k+.2)sched.push(tone(700,t-k,.09,.5));sched.push(tone(880,t,.16),tone(880,t+.26,.16),tone(1320,t+.52,.55));schedOK=true}catch(_){schedOK=false}}
+function schedQT(){cancelSched();if(!QT||!S.settings.sound||!ac)return;try{if(ac.state!=='running')ac.resume();const rem=(QT.end-Date.now())/1000;if(rem<=0)return;const t=ac.currentTime+rem;sched.push(tone(1040,t,.7));schedOK=true}catch(_){schedOK=false}}
 function qtCell(){return QT&&document.querySelector(`#spl[data-ex="${QT.ex}"] [data-qt="${QT.i}"]`)}
 function startQT(sec,exId,i){unlock();{const c=qtCell();if(c){c.textContent='✓';c.classList.remove('run')}}QT={end:Date.now()+sec*1000,total:sec,ex:exId,i};schedQT();wake();updQT()}
 function stopQT(){const c=qtCell();if(c){c.textContent='✓';c.classList.remove('run')}QT=null;cancelSched()}
@@ -517,7 +517,7 @@ function setDone(){unlock();const ex=cx(),c=cur();c.w=Math.max(0,num($('#wW').va
  if(rs>0){W.rest={end:Date.now()+rs*1000,total:rs,next:nx};showRest();scheduleRest()}saveW()}
 function showRest(){const el=$('#rest');el.classList.remove('go');el.innerHTML=`<div class="rin"><p class="kick">استراحت</p><div class="ring"><svg viewBox="0 0 260 260"><circle cx="130" cy="130" r="112" class="trk"/><circle cx="130" cy="130" r="112" class="prg" id="rprg"/></svg><div class="rt" id="rtime"></div></div><div class="row2"><button class="btn ghost" data-do="restAdj" data-id="-15">−۱۵ ثانیه</button><button class="btn ghost" data-do="restAdj" data-id="15">+۱۵ ثانیه</button></div><button class="big" style="margin-top:12px" data-do="skipRest">رد کردن استراحت</button><p class="nx">${esc(W.rest.next)}</p></div>`;el.hidden=false;lastTick=null;tickRest()}
 function tickRest(){if(!W||!W.rest)return;const rem=(W.rest.end-Date.now())/1000,t=$('#rtime'),p=$('#rprg');if(t)t.textContent=mmss(rem);if(p)p.style.strokeDashoffset=(703.7*(1-Math.max(0,rem)/W.rest.total)).toFixed(1);
- const sec=Math.ceil(rem);if(!schedOK&&sec<=3&&sec>0&&sec!==lastTick){lastTick=sec;beep('tick')}if(rem<=0)restDone()}
+ const sec=Math.ceil(rem);if(rem<=0)restDone()}
 function restDone(){const late=Date.now()-W.rest.end;W.rest=null;saveW();if(!schedOK&&late<4000)beep('end');sched=[];schedOK=false;try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(e){}
  const el=$('#rest');if($('#wk').hidden){el.hidden=true;return toast('استراحت تموم شد؛ وقت ست بعدیه')}el.classList.add('go');el.innerHTML='<div class="rin"><p class="gohead">وقت ست بعدیه!</p></div>';el.hidden=false;setTimeout(()=>{if(!W||!W.rest){el.hidden=true;el.classList.remove('go')}},1400)}
 async function finishWk(){const entries=W.ex.map(e=>({exId:e.id,name:e.name,sets:(W.log[e.id]||[]).map(s=>({w:s.w,r:s.r})),warm:((W.wlog||{})[e.id]||[]).map(s=>({w:s.w,r:s.r}))})).filter(e=>e.sets.length);
