@@ -399,7 +399,7 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
  <p class="mute sm" style="margin:-4px 0 4px">وزنه صفر یعنی حرکت با وزن بدن.</p>
 `,P=>{
   photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;let ss=!!e.ss;let spl=e.setPlan&&e.setPlan.length?e.setPlan.map(x=>({...x})):Array.from({length:e.sets},()=>({w:e.weight,r:e.reps||10}));
-  const drawSP=()=>{$('#spl',P).innerHTML=`<div class="wuh sp"><span></span><span>وزنه (کیلو)</span><span>تکرار</span></div>`+spl.map((x,i)=>`<div class="wur sp"><span>${fa(i+1)}</span><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه ست ${i+1}"><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار ست ${i+1}"></div>`).join('')};drawSP();
+  const drawSP=()=>{$('#spl',P).innerHTML=`<div class="wuh sp"><span></span><span>تکرار</span><span>وزنه (کیلو)</span></div>`+spl.map((x,i)=>`<div class="wur sp"><span>${fa(i+1)}</span><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار ست ${i+1}"><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه ست ${i+1}"></div>`).join('')};drawSP();
   $('#spl',P).oninput=ev=>{const t=ev.target;if(t.dataset.k)spl[+t.dataset.i][t.dataset.k]=num(t.value)};
   $('#f-sets',P).addEventListener('input',ev=>{const n=Math.min(20,Math.round(num(ev.target.value)));if(!(n>0))return;while(spl.length<n){const l=spl[spl.length-1]||{w:num($('#f-w',P).value),r:e.reps||10};spl.push({...l})}spl.length=n;drawSP()});
   $('#f-w',P).addEventListener('input',ev=>{const v=num(ev.target.value);spl.forEach(x=>x.w=v);drawSP()});
