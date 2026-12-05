@@ -109,7 +109,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue)}
 .st small{display:block;font-size:11px;color:var(--mute);font-weight:700}.st b{font-size:15px;white-space:nowrap}
 .st.ok{background:var(--redsoft)}.st.ok b{color:var(--red)}
 .st.wu{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}.st.wu.ok{background:var(--card2);box-shadow:none}.st.wu.ok b{color:var(--mute)}.tgt{color:var(--mute)}
-.wur,.wuh{display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;margin-bottom:6px}.wuh{font-size:11px;color:var(--mute);font-weight:700;text-align:center;margin-bottom:4px}.wur.sp,.wuh.sp{grid-template-columns:20px repeat(2,minmax(0,1fr))}.wur>span{font-weight:800;color:var(--mute);text-align:center}.wur input{min-height:44px;padding:6px;font-size:16px}
+.wur,.wuh{display:grid;grid-template-columns:20px repeat(3,minmax(0,1fr)) 40px;gap:6px;align-items:center;margin-bottom:6px}.wuh{font-size:11px;color:var(--mute);font-weight:700;text-align:center;margin-bottom:4px}.wur.lg,.wuh.lg{grid-template-columns:20px repeat(2,minmax(0,1fr)) 66px}.qt{display:grid;place-items:center;height:44px;border-radius:12px;font-weight:800;font-size:16px;color:var(--grow);font-variant-numeric:tabular-nums;direction:ltr}.qt.run{background:var(--red);color:#fff;cursor:pointer}.wur.dn input{background:var(--growsoft)}.wur input::placeholder{color:var(--mute);opacity:.6}.lgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lgh>span{font-size:13px;color:var(--mute);font-weight:700}.tgl{display:flex;align-items:center;gap:8px}
+.wur.sp,.wuh.sp{grid-template-columns:20px repeat(2,minmax(0,1fr))}.wur>span{font-weight:800;color:var(--mute);text-align:center}.wur input{min-height:44px;padding:6px;font-size:16px}
 .st.now{box-shadow:inset 0 0 0 2px var(--ink)}
 .stp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px auto}
 .stp{background:var(--card);border-radius:20px;padding:10px 8px;box-shadow:var(--shadow);text-align:center}
@@ -264,7 +265,7 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const img=aw
 const b2d=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
 const d2b=u=>{const i=u.indexOf(','),m=(u.slice(0,i).match(/:(.*?);/)||[])[1]||'image/jpeg',s=atob(u.slice(i+1)),a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:m})};
 
-const DEF={step:2.5,sound:true,loud:true,wake:true};
+const DEF={step:2.5,sound:true,loud:true,wake:true,qtimer:true};
 let S={plans:[],sessions:[],body:[],settings:{...DEF}},W=null,tab='plans',sub=null,metric='top',bmetric='weight';
 let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>kvSet('state',S).catch(()=>{}),120)};
 const saveW=()=>kvSet('active',W).catch(()=>{});
@@ -388,29 +389,60 @@ async function commitPhoto(state,oldId){if(state.blob){const nid=uid();await pho
 
 function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)return;const e=exId?p.exercises.find(x=>x.id===exId):{name:'',sets:3,reps:10,weight:0,rest:90,note:''};if(!e)return;
  const st={id:e.photoId||null,blob:null,removed:false},names=[...new Set([...allNames(),...PRESETS])];
- openSheet(`<div class="shd"><button type="button" class="shx" id="sh-x" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${exId?'ویرایش حرکت':'حرکت جدید'}</b><button type="button" class="btn primary sm" id="sh-s">ذخیره</button></div><div id="ph"></div>
+ const sameDay=t=>new Date(t).toDateString()===new Date().toDateString();
+ const tSess=()=>S.sessions.find(s=>s.planId===p.id&&sameDay(s.start));
+ const tEntry=()=>{const s=tSess();return s&&s.entries.find(x=>x.exId===e.id||key(x.name)===key(e.name))};
+ const prevE=exId?(()=>{const h=histFor(e.name).filter(x=>!sameDay(x.s.start));return h.length?h[h.length-1].e:null})():null;
+ const ph=i=>prevE&&prevE.sets[i]||(e.setPlan&&e.setPlan[i])||{w:e.weight,r:e.reps||''};
+ const te=exId?tEntry():null;
+ let rows=Array.from({length:Math.max(e.sets,te?te.sets.length:0)},(_,i)=>{const s=te&&te.sets[i];return s?{w:String(s.w),r:String(s.r),done:true}:{w:'',r:'',done:false}});
+ const nH=exId?histFor(e.name).length:0;
+ openSheet(`<div class="shd"><button type="button" class="shx" id="sh-x" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${exId?esc(e.name):'حرکت جدید'}</b><button type="button" class="btn primary sm" id="sh-s">ذخیره</button></div><div id="ph"></div>
  <label class="fld"><span>نام حرکت</span><input id="f-name" list="exn" value="${esc(e.name)}" placeholder="مثلاً پرس سینه هالتر" autocomplete="off"></label><datalist id="exn">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
- ${exId&&histFor(e.name).length?`<button type="button" class="btn ghost sm" id="f-hist" style="width:100%;margin:-2px 0 12px">سابقه‌ی ست‌های جلسه‌های قبل (${fa(histFor(e.name).length)} جلسه)</button><div id="f-hl" hidden style="margin:-4px 0 14px"></div>`:''}
- <div class="g2"><label class="fld"><span>تعداد ست</span><input class="num" id="f-sets" inputmode="numeric" value="${e.sets}"></label><label class="fld"><span>وزنه (همه‌ی ست‌ها)</span><input class="num" id="f-w" inputmode="decimal" value="${e.weight}"></label></div>
- <div class="fld"><span>وزنه و تکرار هر ست</span><div id="spl"></div><small class="mute">وزنه‌ی بالا روی همه‌ی ست‌ها اعمال می‌شه؛ بعد هر ست رو جدا عوض کن.</small></div>
+ ${nH?`<button type="button" class="btn ghost sm" id="f-hist" style="width:100%;margin:-2px 0 12px">سابقه‌ی ست‌های جلسه‌های قبل (${fa(nH)} جلسه)</button><div id="f-hl" hidden style="margin:-4px 0 14px"></div>`:''}
+ <div class="g2"><label class="fld"><span>تعداد ست</span><input class="num" id="f-sets" inputmode="numeric" value="${rows.length}"></label><label class="fld"><span>وزنه (کیلو)</span><input class="num" id="f-w" inputmode="decimal" value="${e.weight}"></label></div>
+ ${exId?`<div class="fld"><div class="lgh"><span>ست‌های امروز</span><span class="tgl">تایمر استراحت<button type="button" class="sw ${S.settings.qtimer!==false?'on':''}" id="qt-sw" role="switch" aria-checked="${S.settings.qtimer!==false}"><i></i></button></span></div><div id="spl" data-ex="${e.id}"></div><small class="mute">عددهای کم‌رنگ، جلسه‌ی قبله. هر ست که تکرار و وزنه‌ش رو بنویسی خودش ثبت می‌شه و تایمر استراحت شروع می‌شه. با زدن روی تایمر قطع می‌شه.</small></div>`:''}
  <div class="li first" style="margin-bottom:10px"><div><b>سوپرست با حرکت بعدی</b><small>بعد از هر ست این حرکت، بدون استراحت برو سراغ حرکت بعدی. استراحت، بعد از آخرین حرکت سوپرست حساب می‌شه.</small></div><button type="button" class="sw ${e.ss?'on':''}" id="f-ss" role="switch" aria-checked="${!!e.ss}"><i></i></button></div>
  <div class="fld"><span>استراحت بین ست‌ها</span><div class="chips" id="restc">${[30,45,60,90,120,180].map(s=>`<button type="button" class="chip ${e.rest===s?'on':''}" data-rest="${s}">${mmss(s)}</button>`).join('')}</div><div class="restin"><input class="num" id="f-rest" inputmode="numeric" value="${e.rest}" aria-label="استراحت به ثانیه"><span>ثانیه</span></div></div>
  <label class="fld"><span>ملاحظات و نکات فنی (اختیاری)</span><textarea id="f-note" rows="5" placeholder="مثلاً: در پایین‌ترین نقطه کمر از صندلی جدا نشه؛ دامنه رو کوتاه‌تر کن">${esc(e.note||'')}</textarea></label>
  <p class="mute sm" style="margin:-4px 0 4px">وزنه صفر یعنی حرکت با وزن بدن.</p>
 `,P=>{
-  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;let ss=!!e.ss;let spl=e.setPlan&&e.setPlan.length?e.setPlan.map(x=>({...x})):Array.from({length:e.sets},()=>({w:e.weight,r:e.reps||10}));
-  const drawSP=()=>{$('#spl',P).innerHTML=`<div class="wuh sp"><span></span><span>تکرار</span><span>وزنه (کیلو)</span></div>`+spl.map((x,i)=>`<div class="wur sp"><span>${fa(i+1)}</span><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار ست ${i+1}"><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه ست ${i+1}"></div>`).join('')};drawSP();
-  $('#spl',P).oninput=ev=>{const t=ev.target;if(t.dataset.k)spl[+t.dataset.i][t.dataset.k]=num(t.value)};
-  $('#f-sets',P).addEventListener('input',ev=>{const n=Math.min(20,Math.round(num(ev.target.value)));if(!(n>0))return;while(spl.length<n){const l=spl[spl.length-1]||{w:num($('#f-w',P).value),r:e.reps||10};spl.push({...l})}spl.length=n;drawSP()});
-  $('#f-w',P).addEventListener('input',ev=>{const v=num(ev.target.value);spl.forEach(x=>x.w=v);drawSP()});
-$('#f-ss',P).onclick=ev=>{ss=!ss;ev.currentTarget.classList.toggle('on',ss);ev.currentTarget.setAttribute('aria-checked',ss)};
+  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;let ss=!!e.ss;
+  const pv=v=>v===''||v==null?'':fa(v);
+  const drawSP=()=>{const L=$('#spl',P);if(!L)return;L.innerHTML=`<div class="wuh lg"><span></span><span>تکرار</span><span>وزنه (کیلو)</span><span>تایمر</span></div>`+rows.map((x,i)=>{const q=ph(i);return`<div class="wur lg ${x.done?'dn':''}"><span>${fa(i+1)}</span><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${esc(x.r)}" placeholder="${pv(q.r)}" aria-label="تکرار ست ${i+1}"><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${esc(x.w)}" placeholder="${pv(q.w)}" aria-label="وزنه ست ${i+1}"><span class="qt" data-qt="${i}">${x.done?'✓':''}</span></div>`}).join('');updQT()};
+  const persist=()=>{const sets=rows.filter(x=>x.done).map(x=>({w:Math.max(0,num(x.w)),r:Math.round(num(x.r))}));let s=tSess();if(!s){if(!sets.length)return;s={id:uid(),planId:p.id,planName:p.name,start:Date.now(),end:Date.now(),entries:[]};S.sessions.push(s)}
+   let en=s.entries.find(x=>x.exId===e.id||key(x.name)===key(e.name));if(!en){en={exId:e.id,name:e.name,sets:[]};s.entries.push(en);const ord=p.exercises.map(x=>x.id);s.entries.sort((a,b)=>ord.indexOf(a.exId)-ord.indexOf(b.exId))}
+   en.sets=sets;s.entries=s.entries.filter(x=>x.sets.length);if(!s.entries.length)S.sessions=S.sessions.filter(x=>x!==s);else s.end=Math.max(s.end,Date.now());save()};
+  let cT=null;
+  const commit=i=>{const x=rows[i];if(!x)return;const ok=Math.round(num(x.r))>0&&String(x.w).trim()!=='',was=x.done;x.done=ok;persist();const c=$(`[data-qt="${i}"]`,P);if(c){c.parentElement.classList.toggle('dn',ok);if(!c.classList.contains('run'))c.textContent=ok?'✓':''}
+   if(ok&&!was&&S.settings.qtimer!==false){const sec=Math.round(num($('#f-rest',P).value))||e.rest;if(sec>0)startQT(sec,e.id,i)}};
+  if($('#spl',P)){drawSP();const L=$('#spl',P);
+   L.addEventListener('pointerdown',()=>unlock());
+   L.oninput=ev=>{const t=ev.target;if(!t.dataset.k)return;const i=+t.dataset.i;rows[i][t.dataset.k]=t.value;clearTimeout(cT);cT=setTimeout(()=>commit(i),1200)};
+   L.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.k){clearTimeout(cT);commit(+t.dataset.i)}});
+   L.onclick=ev=>{const c=ev.target.closest('.qt.run');if(c){stopQT();c.textContent='✓'}};
+   $('#qt-sw',P).onclick=ev=>{const on=S.settings.qtimer===false;S.settings.qtimer=on;save();ev.currentTarget.classList.toggle('on',on);ev.currentTarget.setAttribute('aria-checked',on);if(!on&&QT&&QT.ex===e.id){stopQT();drawSP()}};
+   $('#f-sets',P).addEventListener('input',ev=>{const n=Math.min(20,Math.round(num(ev.target.value)));if(!(n>0))return;while(rows.length<n)rows.push({w:'',r:'',done:false});let last=-1;rows.forEach((x,i)=>{if(x.done)last=i});rows.length=Math.max(n,last+1);drawSP()})}
+  $('#f-ss',P).onclick=ev=>{ss=!ss;ev.currentTarget.classList.toggle('on',ss);ev.currentTarget.setAttribute('aria-checked',ss)};
   $('#restc',P).onclick=ev=>{const b=ev.target.closest('[data-rest]');if(!b)return;$('#f-rest',P).value=b.dataset.rest;$$('#restc .chip',P).forEach(c=>c.classList.toggle('on',c===b))};
   $('#f-rest',P).oninput=ev=>{const v=Math.round(num(ev.target.value));$$('#restc .chip',P).forEach(c=>c.classList.toggle('on',+c.dataset.rest===v))};
   if(!exId)setTimeout(()=>$('#f-name',P).focus(),280);
-  if($('#f-hist',P))$('#f-hist',P).onclick=ev=>{const l=$('#f-hl',P),open=l.hidden;if(open&&!l.innerHTML)l.innerHTML=histCards(e.name);l.hidden=!open;const bt=ev.currentTarget;bt.dataset.t=bt.dataset.t||bt.textContent;bt.textContent=open?'بستن سابقه':bt.dataset.t};
-  $('#sh-s',P).onclick=async()=>{const name=$('#f-name',P).value.trim();if(!name){$('#f-name',P).focus();return toast('اسم حرکت رو بنویس')}
-   const o={name,sets:Math.max(1,Math.round(num($('#f-sets',P).value))||1),reps:0,repsMax:0,ss,warmups:[],repList:[],weight:Math.max(0,num($('#f-w',P).value)),rest:Math.max(0,Math.round(num($('#f-rest',P).value))),note:$('#f-note',P).value.trim()};
-   {const pl=spl.slice(0,o.sets).map(x=>({w:Math.max(0,x.w),r:Math.max(1,Math.round(x.r)||1)}));const uni=pl.every(x=>x.w===pl[0].w&&x.r===pl[0].r);o.setPlan=uni?null:pl;if(pl.length){o.weight=pl[0].w;o.reps=Math.min(...pl.map(x=>x.r))}}o.photoId=await commitPhoto(st,e.photoId);if(exId)Object.assign(e,o);else p.exercises.push({id:uid(),...o});save();closeSheet();render()}})}
+  if($('#f-hist',P))$('#f-hist',P).onclick=ev=>{const l=$('#f-hl',P),open=l.hidden;if(open)l.innerHTML=histCards(e.name);l.hidden=!open;const bt=ev.currentTarget;bt.dataset.t=bt.dataset.t||bt.textContent;bt.textContent=open?'بستن سابقه':bt.dataset.t};
+  $('#sh-s',P).onclick=async()=>{clearTimeout(cT);$$('#spl [data-k]',P).forEach(t=>{const x=rows[+t.dataset.i];if(x&&!x.done&&Math.round(num(x.r))>0&&String(x.w).trim()!==''){x.done=true}});if($('#spl',P))persist();
+   const name=$('#f-name',P).value.trim();if(!name){$('#f-name',P).focus();return toast('اسم حرکت رو بنویس')}
+   const o={name,sets:Math.max(1,Math.round(num($('#f-sets',P).value))||1),reps:e.reps||10,repsMax:0,ss,warmups:[],repList:[],weight:Math.max(0,num($('#f-w',P).value)),rest:Math.max(0,Math.round(num($('#f-rest',P).value))),note:$('#f-note',P).value.trim(),setPlan:e.setPlan||null};
+   if(exId&&o.name!==e.name){for(const s of S.sessions)if(s.planId===p.id&&sameDay(s.start))for(const x of s.entries)if(x.exId===e.id)x.name=o.name}
+   o.photoId=await commitPhoto(st,e.photoId);if(exId)Object.assign(e,o);else p.exercises.push({id:uid(),...o});save();closeSheet();render()}})}
+
+/* quick rest timer (exercise sheet) */
+let QT=null;
+function schedQT(){cancelSched();if(!QT||!S.settings.sound||!ac)return;try{if(ac.state!=='running')ac.resume();const rem=(QT.end-Date.now())/1000;if(rem<=0)return;const t=ac.currentTime+rem;for(const k of [3,2,1])if(rem>k+.2)sched.push(tone(700,t-k,.09,.5));sched.push(tone(880,t,.16),tone(880,t+.26,.16),tone(1320,t+.52,.55));schedOK=true}catch(_){schedOK=false}}
+function qtCell(){return QT&&document.querySelector(`#spl[data-ex="${QT.ex}"] [data-qt="${QT.i}"]`)}
+function startQT(sec,exId,i){unlock();{const c=qtCell();if(c){c.textContent='✓';c.classList.remove('run')}}QT={end:Date.now()+sec*1000,total:sec,ex:exId,i};schedQT();wake();updQT()}
+function stopQT(){const c=qtCell();if(c){c.textContent='✓';c.classList.remove('run')}QT=null;cancelSched()}
+function updQT(){if(!QT)return;const rem=(QT.end-Date.now())/1000,c=document.querySelector(`#spl[data-ex="${QT.ex}"] [data-qt="${QT.i}"]`);
+ if(rem<=0){const late=-rem;QT=null;if(!schedOK&&late<4)beep('end');schedOK=false;sched=[];try{navigator.vibrate&&navigator.vibrate([250,120,250])}catch(_){}if(c){c.textContent='✓';c.classList.remove('run')}toast('استراحت تموم شد؛ وقت ست بعدیه');if(!W)unwake();return}
+ if(c){c.textContent=mmss(rem);c.classList.add('run')}}
 
 function histCards(name){const h=histFor(name);let run=0;const fl=h.map(x=>{const t=top(x.e),pr=run>0&&t>run;run=Math.max(run,t);return pr});return h.map((x,i)=>({x,pr:fl[i]})).reverse().map(({x,pr})=>`<div class="sess"><header><span>${wd.format(x.s.start)} · ${dFmt.format(x.s.start)}</span>${pr?'<span class="pr">رکورد</span>':''}</header><div class="setl">${x.e.sets.map(s=>`<span>${wshort(s.w)}×${fa(s.r)}</span>`).join('')}</div><small class="mute">حجم ${vfmt(vol(x.e))}</small></div>`).join('')}
 function histSheet(name){const h=histFor(name);let run=0;const fl=h.map(x=>{const t=top(x.e),pr=run>0&&t>run;run=Math.max(run,t);return pr});
@@ -542,8 +574,8 @@ document.addEventListener('click',e=>{const z=e.target.closest('img.zm');if(z&&z
 document.addEventListener('input',e=>{if(!W)return;const id=e.target.id;if(id==='wW'||id==='wR'){const c=cur();if(id==='wW')c.w=Math.max(0,num(e.target.value));else c.r=Math.max(0,Math.round(num(e.target.value)));saveW()}});
 document.addEventListener('change',e=>{if(e.target.id==='imp'){const f=e.target.files[0];e.target.value='';if(f)importData(f)}});
 document.addEventListener('focusin',e=>{if(e.target.matches('.ctl input,.num'))setTimeout(()=>{try{e.target.select()}catch(_){}},0)});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(saveT);kvSet('state',S).catch(()=>{});if(W)saveW()}else if(W){if(!$('#wk').hidden)wake();if(W.rest){if(W.rest.end>Date.now())scheduleRest();else cancelSched()}tickRest()}});
-setInterval(()=>{if(!W)return;if(!$('#wk').hidden){const c=$('#wclock');if(c)c.textContent=clk(Date.now()-W.start)}if(W.rest)tickRest()},250);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(saveT);kvSet('state',S).catch(()=>{});if(W)saveW()}else{if(QT){if(QT.end>Date.now())schedQT();else cancelSched();updQT()}}if(document.visibilityState==='visible'&&W){if(!$('#wk').hidden)wake();if(W.rest){if(W.rest.end>Date.now())scheduleRest();else cancelSched()}tickRest()}});
+setInterval(()=>{if(QT)updQT();if(!W)return;if(!$('#wk').hidden){const c=$('#wclock');if(c)c.textContent=clk(Date.now()-W.start)}if(W.rest)tickRest()},250);
 
 (async()=>{try{db=await idb()}catch(e){db=null}
  try{const s=await kvGet('state');if(s)S={...S,...s,settings:{...DEF,...(s.settings||{})}};S.body=S.body||[]}catch(e){}
