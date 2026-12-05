@@ -321,9 +321,9 @@ const setsTxt=a=>a.map(x=>`<span class="sx">${wshort(x.w)}×${fa(x.r)}</span>`).
 const isToday=t=>new Date(t).toDateString()===new Date().toDateString();
 const todaySess=p=>S.sessions.find(s=>s.planId===p.id&&isToday(s.start));
 const todayEntry=(p,e)=>{const s=todaySess(p);return s&&s.entries.find(x=>(x.exId===e.id||key(x.name)===key(e.name))&&x.sets.length)};
-function logToday(p,e,sets){let s=todaySess(p);if(!s){if(!sets.length)return;s={id:uid(),planId:p.id,planName:p.name,start:Date.now(),end:Date.now(),entries:[]};S.sessions.push(s)}
+function logToday(p,e,sets,auto){let s=todaySess(p);if(!s){if(!sets.length)return;s={id:uid(),planId:p.id,planName:p.name,start:Date.now(),end:Date.now(),entries:[]};S.sessions.push(s)}
  let en=s.entries.find(x=>x.exId===e.id||key(x.name)===key(e.name));if(!en){en={exId:e.id,name:e.name,sets:[]};s.entries.push(en);const ord=p.exercises.map(x=>x.id);s.entries.sort((a,b)=>ord.indexOf(a.exId)-ord.indexOf(b.exId))}
- en.sets=sets;s.entries=s.entries.filter(x=>x.sets.length);if(!s.entries.length)S.sessions=S.sessions.filter(x=>x!==s);else s.end=Math.max(s.end,Date.now());save()}
+ en.sets=sets;en.auto=!!auto;s.entries=s.entries.filter(x=>x.sets.length);if(!s.entries.length)S.sessions=S.sessions.filter(x=>x!==s);else s.end=Math.max(s.end,Date.now());save()}
 function prevSets(e){const h=histFor(e.name).filter(x=>!isToday(x.s.start)),ls=h.length?h[h.length-1].e.sets:(e.setPlan||[]);return Array.from({length:Math.max(1,e.sets)},(_,i)=>{const q=ls[i]||ls[ls.length-1];return{w:e.weight||0,r:q&&q.r||e.reps||10}})}
 function vPlans(){const now=new Date();
  return `<header class="hd"><p class="kick">${wd.format(now)} · ${dFmt.format(now)}</p><h1 class="ttl">برنامه‌های تمرین</h1></header>
@@ -422,8 +422,8 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
  <label class="fld"><span>ملاحظات و نکات فنی (اختیاری)</span><textarea id="f-note" rows="5" placeholder="مثلاً: در پایین‌ترین نقطه کمر از صندلی جدا نشه؛ دامنه رو کوتاه‌تر کن">${esc(e.note||'')}</textarea></label>
  <p class="mute sm" style="margin:-4px 0 4px">وزنه صفر یعنی حرکت با وزن بدن.</p>
 `,P=>{
-  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;let ss=!!e.ss;
-  const pv=v=>v===''||v==null?'':fa(v);
+  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=()=>{clearTimeout(cT);closeSheet();render()};sheetCancel=()=>render();let ss=!!e.ss;
+  const pv=v=>v===''||v==null?'':fa(v);const n0=rows.length;
   const drawSP=()=>{const L=$('#spl',P);if(!L)return;L.innerHTML=`<div class="wuh lg"><span></span><span>تکرار</span><span>وزنه (کیلو)</span><span>تایمر</span></div>`+rows.map((x,i)=>{const q=ph(i);return`<div class="wur lg ${x.done?'dn':''}"><span>${fa(i+1)}</span><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${esc(x.r)}" placeholder="${pv(q.r)}" aria-label="تکرار ست ${i+1}"><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${esc(x.w)}" placeholder="${pv(q.w)}" aria-label="وزنه ست ${i+1}"><span class="qt" data-qt="${i}">${x.done?'✓':''}</span></div>`}).join('');updQT()};
   const persist=()=>logToday(p,e,rows.filter(x=>x.done).map(x=>({w:Math.max(0,num(x.w)),r:Math.round(num(x.r))})));
   let cT=null;
@@ -431,7 +431,7 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
    if(ok&&!was&&S.settings.qtimer!==false){const sec=Math.round(num($('#f-rest',P).value))||e.rest;if(sec>0)startQT(sec,e.id,i)}};
   if($('#spl',P)){drawSP();const L=$('#spl',P);
    L.addEventListener('pointerdown',()=>unlock());
-   L.oninput=ev=>{const t=ev.target;if(!t.dataset.k)return;const i=+t.dataset.i;rows[i][t.dataset.k]=t.value;clearTimeout(cT);cT=setTimeout(()=>commit(i),1200)};
+   L.oninput=ev=>{const t=ev.target;if(!t.dataset.k)return;const i=+t.dataset.i;rows[i][t.dataset.k]=t.value;rows[i].edited=true;clearTimeout(cT);cT=setTimeout(()=>commit(i),1200)};
    L.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.k){clearTimeout(cT);commit(+t.dataset.i)}});
    L.onclick=ev=>{const c=ev.target.closest('.qt.run');if(c){stopQT();c.textContent='✓'}};
    $('#qt-sw',P).onclick=ev=>{const on=S.settings.qtimer===false;S.settings.qtimer=on;save();ev.currentTarget.classList.toggle('on',on);ev.currentTarget.setAttribute('aria-checked',on);if(!on&&QT&&QT.ex===e.id){stopQT();drawSP()}};
@@ -441,7 +441,12 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
   $('#f-rest',P).oninput=ev=>{const v=Math.round(num(ev.target.value));$$('#restc .chip',P).forEach(c=>c.classList.toggle('on',+c.dataset.rest===v))};
   if(!exId)setTimeout(()=>$('#f-name',P).focus(),280);
   if($('#f-hist',P))$('#f-hist',P).onclick=ev=>{const l=$('#f-hl',P),open=l.hidden;if(open)l.innerHTML=histCards(e.name);l.hidden=!open;const bt=ev.currentTarget;bt.dataset.t=bt.dataset.t||bt.textContent;bt.textContent=open?'بستن سابقه':bt.dataset.t};
-  $('#sh-s',P).onclick=async()=>{clearTimeout(cT);$$('#spl [data-k]',P).forEach(t=>{const x=rows[+t.dataset.i];if(x&&!x.done&&Math.round(num(x.r))>0&&String(x.w).trim()!==''){x.done=true}});if($('#spl',P))persist();
+  $('#sh-s',P).onclick=async()=>{clearTimeout(cT);
+   if($('#spl',P)){const n=Math.max(1,Math.round(num($('#f-sets',P).value))||1),wv=Math.max(0,num($('#f-w',P).value)),te0=tEntry(),nChanged=n!==n0;
+    rows.forEach(x=>{if(!x.done&&Math.round(num(x.r))>0&&String(x.w).trim()!=='')x.done=true});
+    if(te0&&te0.auto){const keepAuto=!rows.some(x=>x.edited);if(keepAuto)logToday(p,e,prevSets({...e,sets:n,weight:wv}),true);else{persist()}}
+    else if(te0&&nChanged){const out=[];let lr=e.reps||10;for(let i=0;i<n;i++){const x=rows[i];if(x&&x.done){out.push({w:Math.max(0,num(x.w)),r:Math.round(num(x.r))});lr=Math.round(num(x.r))}else out.push({w:wv,r:lr})}logToday(p,e,out)}
+    else persist()}
    const name=$('#f-name',P).value.trim();if(!name){$('#f-name',P).focus();return toast('اسم حرکت رو بنویس')}
    const o={name,sets:Math.max(1,Math.round(num($('#f-sets',P).value))||1),reps:e.reps||10,repsMax:0,ss,warmups:[],repList:[],weight:Math.max(0,num($('#f-w',P).value)),rest:Math.max(0,Math.round(num($('#f-rest',P).value))),note:$('#f-note',P).value.trim(),setPlan:e.setPlan||null};
    if(exId&&o.name!==e.name){for(const s of S.sessions)if(s.planId===p.id&&sameDay(s.start))for(const x of s.entries)if(x.exId===e.id)x.name=o.name}
@@ -568,7 +573,7 @@ wDec:()=>adj('w',-S.settings.step),wInc:()=>adj('w',S.settings.step),rDec:()=>ad
 applySug:id=>{const c=cur();c.w=+id;$('#wW').value=c.w;saveW();renderWk()},
 setDone:()=>setDone(),zoomClose:()=>closeZoom(),zoomRot:()=>$('#zoom').classList.toggle('rot'),noteToggle:(_,t)=>t.classList.toggle('open'),
 undo:()=>{const ex=cx(),L=W.log[ex.id]||[],G=(W.wlog||{})[ex.id]||[];if(L.length){const l=L.pop();W.cur[ex.id]={w:l.w,r:l.r}}else if(G.length){G.pop();if(W.wskip)delete W.wskip[ex.id];if(W.wcur)delete W.wcur[ex.id]}else return;saveW();renderWk()},
-delEx:async id=>{const p=curPlan();if(!p)return;const e=p.exercises.find(x=>x.id===id);if(!e)return;if(await ask('حرکت «'+e.name+'» از برنامه حذف بشه؟','حذف کن')){p.exercises=p.exercises.filter(x=>x!==e);photoDel(e.photoId);save()}render()},doneEx:async id=>{const p=curPlan();const e=p&&p.exercises.find(x=>x.id===id);if(!e)return;if(todayEntry(p,e)){logToday(p,e,[]);render();return}const ps=prevSets(e);logToday(p,e,ps);render();toast('ثبت شد: '+fa(ps.length)+' ست با '+wtxt(e.weight||0))},plUp:id=>mvPlan(id,-1),plDown:id=>mvPlan(id,1),finishDay:id=>{const p=S.plans.find(x=>x.id===id);const s=p&&todaySess(p);if(!s){toast('امروز هنوز حرکتی تیک نخورده');return}s.end=Date.now();s.closed=true;save();
+delEx:async id=>{const p=curPlan();if(!p)return;const e=p.exercises.find(x=>x.id===id);if(!e)return;if(await ask('حرکت «'+e.name+'» از برنامه حذف بشه؟','حذف کن')){p.exercises=p.exercises.filter(x=>x!==e);photoDel(e.photoId);save()}render()},doneEx:async id=>{const p=curPlan();const e=p&&p.exercises.find(x=>x.id===id);if(!e)return;if(todayEntry(p,e)){logToday(p,e,[]);render();return}const ps=prevSets(e);logToday(p,e,ps,true);render();toast('ثبت شد: '+fa(ps.length)+' ست با '+wtxt(e.weight||0))},plUp:id=>mvPlan(id,-1),plDown:id=>mvPlan(id,1),finishDay:id=>{const p=S.plans.find(x=>x.id===id);const s=p&&todaySess(p);if(!s){toast('امروز هنوز حرکتی تیک نخورده');return}s.end=Date.now();s.closed=true;save();
  const prs=s.entries.filter(e=>{const h=histFor(e.name).filter(x=>x.s!==s);return h.length&&top(e)>Math.max(...h.map(x=>top(x.e)))}),v=s.entries.reduce((a,e)=>a+vol(e),0),ns=s.entries.reduce((a,e)=>a+e.sets.length,0);
  nav('plans');openSheet(`<div style="text-align:center">${plate}</div><h3 style="text-align:center">تمرین امروز تموم شد</h3><p class="mute" style="text-align:center;margin:-8px 0 12px">${esc(p.name)} · ${fa(s.entries.length)} از ${fa(p.exercises.length)} حرکت</p><div class="tiles"><div class="tile"><b>${dur(s.end-s.start)}</b><small>مدت</small></div><div class="tile"><b>${fa(ns)}</b><small>ست</small></div><div class="tile"><b>${vfmt(v)}</b><small>حجم کل</small></div></div>${prs.length?`<h4 class="h4">رکوردهای جدید</h4>${prs.map(e=>`<div class="sess"><header><b>${esc(e.name)}</b><span class="pr">${fa(top(e))} کیلو</span></header></div>`).join('')}`:''}<button class="big" id="sok" style="margin-top:10px">عالیه</button>`,q=>{$('#sok',q).onclick=closeSheet})},finMenu:id=>{const p=S.plans.find(x=>x.id===id);const s=p&&todaySess(p);if(!s)return;openSheet(`<div class="shd"><button type="button" class="shx" id="sh-x" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>تمرین امروز · ${esc(p.name)}</b><span style="width:42px;flex:none"></span></div>${s.entries.map(e=>`<div class="sess"><header><b>${esc(e.name)}</b></header><div class="setl">${e.sets.map(x=>`<span>${wshort(x.w)}×${fa(x.r)}</span>`).join('')}</div></div>`).join('')}<div class="menu" style="margin-top:8px"><button class="btn primary" id="fm-e">ویرایش اطلاعات امروز</button><button class="btn ghost danger-t" id="fm-d">پاک کردن کل تمرین امروز</button></div>`,q=>{$('#sh-x',q).onclick=closeSheet;$('#fm-e',q).onclick=()=>{s.closed=false;save();closeSheet();nav('plans',{plan:p.id})};$('#fm-d',q).onclick=async()=>{if(await ask('کل تمرین امروزِ «'+p.name+'» پاک بشه؟','پاک کن')){S.sessions=S.sessions.filter(x=>x!==s);save();render()}}})},bwOpen:()=>bwSheet(),exHist:()=>histSheet(cx().name),skipWarm:()=>{W.wskip=W.wskip||{};W.wskip[cx().id]=true;saveW();renderWk()},
 prevEx:()=>{if(W.idx>0){W.idx--;saveW();renderWk()}},nextEx:()=>{if(W.idx<W.ex.length-1){W.idx++;saveW();renderWk()}},
