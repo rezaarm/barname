@@ -47,13 +47,13 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .pcx{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
 .go{width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center;flex:none}
 .add{width:100%;min-height:56px;border:2px dashed var(--line);background:transparent;border-radius:18px;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center;margin-top:6px}
-.ex{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.ex{position:relative;-webkit-touch-callout:none;transition:box-shadow .15s;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow)}
 .th{width:56px;height:56px;border-radius:12px;background:var(--card2);overflow:hidden;display:grid;place-items:center;flex:none;font-weight:800;color:var(--mute);font-size:20px}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .exm{flex:1}.exm b{display:block;font-size:16px;line-height:1.35}.exm small{color:var(--mute);font-size:13px;display:block}
 .ord{display:flex;flex-direction:column;gap:4px}
 .mini{width:40px;height:32px;border:0;background:var(--card2);border-radius:9px;display:grid;place-items:center}
-.dim{opacity:.28}.ex.ss{margin-bottom:3px;border-bottom-left-radius:6px;border-bottom-right-radius:6px}.ex.ssn{border-top-left-radius:6px;border-top-right-radius:6px}.ex.ss,.ex.ssn{box-shadow:inset -5px 0 0 var(--red),var(--shadow)}.sst{color:var(--red)!important;font-weight:800}.ssb{display:inline-block;margin:2px 16px 4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800}.mini svg{width:18px;height:18px}
+.dim{opacity:.28}.exdel{display:none;flex:none;width:60px;align-self:stretch;border:0;border-radius:12px;background:var(--red);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800}.ex.del .exdel{display:flex}.ex.del .ord{display:none}.ex.del{box-shadow:inset 0 0 0 2px var(--red),var(--shadow)}.ex.ss{margin-bottom:3px;border-bottom-left-radius:6px;border-bottom-right-radius:6px}.ex.ssn{border-top-left-radius:6px;border-top-right-radius:6px}.ex.ss,.ex.ssn{box-shadow:inset -5px 0 0 var(--red),var(--shadow)}.sst{color:var(--red)!important;font-weight:800}.ssb{display:inline-block;margin:2px 16px 4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800}.mini svg{width:18px;height:18px}
 .dock{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));padding:14px 16px 10px;background:linear-gradient(transparent,var(--bg) 40%);display:flex;justify-content:center;z-index:10}
 .dock .big{max-width:608px}
 .spacer{height:84px}
@@ -326,8 +326,8 @@ function vPlans(){const now=new Date();
 function vPlan(id){const p=S.plans.find(x=>x.id===id);if(!p){sub=null;return vPlans()}const l=lastDone(p.id),n=p.exercises.length;
  return `<div class="bar"><button class="ib" data-do="back">${I.back}<span>برنامه‌ها</span></button><button class="ib" data-do="planMenu" data-id="${p.id}" aria-label="گزینه‌ها">${I.dots}</button></div>
  <h1 class="ttl">${esc(p.name)}</h1><p class="sub">${fa(n)} حرکت · ${fa(p.exercises.reduce((a,e)=>a+e.sets,0))} ست${l?' · آخرین بار '+dShort.format(l):''}</p>
- ${p.exercises.map((e,i)=>`<div class="ex ${e.ss&&i<n-1?'ss':''} ${i&&p.exercises[i-1].ss?'ssn':''}" data-do="editEx" data-id="${e.id}"><div class="th">${e.photoId?`<img data-pid="${e.photoId}" alt="">`:fa(i+1)}</div><div class="exm"><b>${esc(e.name)}</b><small>${e.setPlan?e.setPlan.map(x=>wshort(x.w)+'×'+fa(x.r)).join(' · '):fa(e.sets)+' ست × '+repTxt(e)+' تکرار · '+wtxt(e.weight)}${e.warmups&&e.warmups.length?' · '+fa(e.warmups.length)+' گرم‌کردنی':''}</small><small>${e.ss&&i<n-1?'<span class="sst">سوپرست ↓ بدون استراحت برو حرکت بعدی</span>':'استراحت '+mmss(e.rest)}${e.note?' · <span class="exn">ملاحظات دارد</span>':''}</small></div><div class="ord"><button class="mini ${i?'':'dim'}" data-do="mvUp" data-id="${e.id}" aria-label="بالاتر">${I.up}</button><button class="mini ${i<n-1?'':'dim'}" data-do="mvDown" data-id="${e.id}" aria-label="پایین‌تر">${I.down}</button></div></div>`).join('')||'<p class="mute">هنوز حرکتی اضافه نکردی. حرکت‌ها رو به همون ترتیبی که می‌زنی اضافه کن.</p>'}
- <button class="add" data-do="addEx">${I.plus} افزودن حرکت</button>
+ ${p.exercises.map((e,i)=>`<div class="ex ${e.ss&&i<n-1?'ss':''} ${i&&p.exercises[i-1].ss?'ssn':''}" data-do="editEx" data-id="${e.id}"><div class="th">${e.photoId?`<img data-pid="${e.photoId}" alt="">`:fa(i+1)}</div><div class="exm"><b>${esc(e.name)}</b><small>${e.setPlan?e.setPlan.map(x=>wshort(x.w)+'×'+fa(x.r)).join(' · '):fa(e.sets)+' ست × '+repTxt(e)+' تکرار · '+wtxt(e.weight)}${e.warmups&&e.warmups.length?' · '+fa(e.warmups.length)+' گرم‌کردنی':''}</small><small>${e.ss&&i<n-1?'<span class="sst">سوپرست ↓ بدون استراحت برو حرکت بعدی</span>':'استراحت '+mmss(e.rest)}${e.note?' · <span class="exn">ملاحظات دارد</span>':''}</small></div><button class="exdel" data-do="delEx" data-id="${e.id}" aria-label="حذف حرکت"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg><span>حذف</span></button><div class="ord"><button class="mini ${i?'':'dim'}" data-do="mvUp" data-id="${e.id}" aria-label="بالاتر">${I.up}</button><button class="mini ${i<n-1?'':'dim'}" data-do="mvDown" data-id="${e.id}" aria-label="پایین‌تر">${I.down}</button></div></div>`).join('')||'<p class="mute">هنوز حرکتی اضافه نکردی. حرکت‌ها رو به همون ترتیبی که می‌زنی اضافه کن.</p>'}
+ ${n?'<p class="mute" style="font-size:13px;margin:2px 0 8px;text-align:center">برای حذف، انگشتت رو روی حرکت نگه دار</p>':''}<button class="add" data-do="addEx">${I.plus} افزودن حرکت</button>
  ${n?`<div class="spacer"></div><div class="dock"><button class="big" data-do="start" data-id="${p.id}">${I.play} شروع تمرین</button></div>`:''}`}
 
 function vHistory(){const ss=[...S.sessions].sort((a,b)=>b.start-a.start),mo=S.sessions.filter(s=>s.start>Date.now()-30*864e5).length;
@@ -392,27 +392,22 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
  <label class="fld"><span>نام حرکت</span><input id="f-name" list="exn" value="${esc(e.name)}" placeholder="مثلاً پرس سینه هالتر" autocomplete="off"></label><datalist id="exn">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <div class="g2"><label class="fld"><span>تعداد ست</span><input class="num" id="f-sets" inputmode="numeric" value="${e.sets}"></label><label class="fld"><span>وزنه (همه‌ی ست‌ها)</span><input class="num" id="f-w" inputmode="decimal" value="${e.weight}"></label><label class="fld"><span>تکرار (کمترین)</span><input class="num" id="f-reps" inputmode="numeric" value="${e.reps}"></label><label class="fld"><span>تا (بیشترین، اختیاری)</span><input class="num" id="f-rmax" inputmode="numeric" value="${e.repsMax>e.reps?e.repsMax:''}" placeholder="مثلاً ۲۰"></label></div>
  <div class="fld"><span>وزنه و تکرار هر ست</span><div id="spl"></div><small class="mute">عددهای بالا روی همه‌ی ست‌ها اعمال می‌شن؛ بعد هر ست رو جدا عوض کن.</small></div>
- <div class="fld"><span>ست‌های گرم‌کردنی (اختیاری، جزو آمار حساب نمی‌شن)</span><div id="wul"></div><button type="button" class="btn ghost sm" id="wuadd" style="width:100%">${I.plus} افزودن ست گرم‌کردنی</button></div>
  <div class="li first" style="margin-bottom:10px"><div><b>سوپرست با حرکت بعدی</b><small>بعد از هر ست این حرکت، بدون استراحت برو سراغ حرکت بعدی. استراحت، بعد از آخرین حرکت سوپرست حساب می‌شه.</small></div><button type="button" class="sw ${e.ss?'on':''}" id="f-ss" role="switch" aria-checked="${!!e.ss}"><i></i></button></div>
  <div class="fld"><span>استراحت بین ست‌ها</span><div class="chips" id="restc">${[30,45,60,90,120,180].map(s=>`<button type="button" class="chip ${e.rest===s?'on':''}" data-rest="${s}">${mmss(s)}</button>`).join('')}</div><div class="restin"><input class="num" id="f-rest" inputmode="numeric" value="${e.rest}" aria-label="استراحت به ثانیه"><span>ثانیه</span></div></div>
  <label class="fld"><span>ملاحظات و نکات فنی (اختیاری)</span><textarea id="f-note" rows="5" placeholder="مثلاً: در پایین‌ترین نقطه کمر از صندلی جدا نشه؛ دامنه رو کوتاه‌تر کن">${esc(e.note||'')}</textarea></label>
  <p class="mute sm" style="margin:-4px 0 4px">وزنه صفر یعنی حرکت با وزن بدن.</p>
- <div class="row2">${exId?'<button class="btn ghost danger-t" id="f-del">حذف حرکت</button>':'<button class="btn ghost" id="f-cancel">انصراف</button>'}<button class="btn primary" id="f-save">ذخیره</button></div>`,P=>{
-  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;$('#sh-s',P).onclick=()=>$('#f-save',P).click();let ss=!!e.ss;let spl=e.setPlan&&e.setPlan.length?e.setPlan.map(x=>({...x})):Array.from({length:e.sets},()=>({w:e.weight,r:e.reps||10}));
+`,P=>{
+  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;let ss=!!e.ss;let spl=e.setPlan&&e.setPlan.length?e.setPlan.map(x=>({...x})):Array.from({length:e.sets},()=>({w:e.weight,r:e.reps||10}));
   const drawSP=()=>{$('#spl',P).innerHTML=`<div class="wuh sp"><span></span><span>وزنه (کیلو)</span><span>تکرار</span></div>`+spl.map((x,i)=>`<div class="wur sp"><span>${fa(i+1)}</span><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه ست ${i+1}"><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار ست ${i+1}"></div>`).join('')};drawSP();
   $('#spl',P).oninput=ev=>{const t=ev.target;if(t.dataset.k)spl[+t.dataset.i][t.dataset.k]=num(t.value)};
   $('#f-sets',P).addEventListener('input',ev=>{const n=Math.min(20,Math.round(num(ev.target.value)));if(!(n>0))return;while(spl.length<n){const l=spl[spl.length-1]||{w:num($('#f-w',P).value),r:Math.round(num($('#f-reps',P).value))||10};spl.push({...l})}spl.length=n;drawSP()});
   $('#f-w',P).addEventListener('input',ev=>{const v=num(ev.target.value);spl.forEach(x=>x.w=v);drawSP()});
-  $('#f-reps',P).addEventListener('input',ev=>{const v=Math.round(num(ev.target.value));if(v>0){spl.forEach(x=>x.r=v);drawSP()}});const wu=(e.warmups||[]).map(x=>({...x}));const drawWU=()=>{$('#wul',P).innerHTML=wu.length?`<div class="wuh"><span></span><span>وزنه (۰ = میله)</span><span>تکرار</span><span>استراحت بعدش (ثانیه)</span><span></span></div>`+wu.map((x,i)=>`<div class="wur"><span>${fa(i+1)}</span><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه"><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار"><input class="num" data-k="rest" data-i="${i}" inputmode="numeric" value="${x.rest}" aria-label="استراحت"><button type="button" class="mini" data-x="${i}" aria-label="حذف">✕</button></div>`).join(''):''};drawWU();
-  $('#wul',P).oninput=ev=>{const t=ev.target;if(t.dataset.k)wu[+t.dataset.i][t.dataset.k]=num(t.value)};
-  $('#wul',P).onclick=ev=>{const b=ev.target.closest('[data-x]');if(b){wu.splice(+b.dataset.x,1);drawWU()}};
-  $('#wuadd',P).onclick=()=>{const l=wu[wu.length-1];wu.push(l?{...l}:{w:0,r:10,rest:60});drawWU()};$('#f-ss',P).onclick=ev=>{ss=!ss;ev.currentTarget.classList.toggle('on',ss);ev.currentTarget.setAttribute('aria-checked',ss)};
+  $('#f-reps',P).addEventListener('input',ev=>{const v=Math.round(num(ev.target.value));if(v>0){spl.forEach(x=>x.r=v);drawSP()}});$('#f-ss',P).onclick=ev=>{ss=!ss;ev.currentTarget.classList.toggle('on',ss);ev.currentTarget.setAttribute('aria-checked',ss)};
   $('#restc',P).onclick=ev=>{const b=ev.target.closest('[data-rest]');if(!b)return;$('#f-rest',P).value=b.dataset.rest;$$('#restc .chip',P).forEach(c=>c.classList.toggle('on',c===b))};
   $('#f-rest',P).oninput=ev=>{const v=Math.round(num(ev.target.value));$$('#restc .chip',P).forEach(c=>c.classList.toggle('on',+c.dataset.rest===v))};
-  if(!exId){$('#f-cancel',P).onclick=closeSheet;setTimeout(()=>$('#f-name',P).focus(),280)}
-  else $('#f-del',P).onclick=async()=>{if(await ask('حرکت «'+e.name+'» از برنامه حذف بشه؟','حذف کن')){p.exercises=p.exercises.filter(x=>x!==e);photoDel(e.photoId);save();render()}};
-  $('#f-save',P).onclick=async()=>{const name=$('#f-name',P).value.trim();if(!name){$('#f-name',P).focus();return toast('اسم حرکت رو بنویس')}
-   const o={name,sets:Math.max(1,Math.round(num($('#f-sets',P).value))||1),reps:Math.max(0,Math.round(num($('#f-reps',P).value))),repsMax:Math.max(0,Math.round(num($('#f-rmax',P).value))),ss,warmups:wu.filter(x=>x.r>0).map(x=>({w:Math.max(0,x.w),r:Math.round(x.r),rest:Math.max(0,Math.round(x.rest))})),repList:[],weight:Math.max(0,num($('#f-w',P).value)),rest:Math.max(0,Math.round(num($('#f-rest',P).value))),note:$('#f-note',P).value.trim()};
+  if(!exId)setTimeout(()=>$('#f-name',P).focus(),280);
+  $('#sh-s',P).onclick=async()=>{const name=$('#f-name',P).value.trim();if(!name){$('#f-name',P).focus();return toast('اسم حرکت رو بنویس')}
+   const o={name,sets:Math.max(1,Math.round(num($('#f-sets',P).value))||1),reps:Math.max(0,Math.round(num($('#f-reps',P).value))),repsMax:Math.max(0,Math.round(num($('#f-rmax',P).value))),ss,warmups:[],repList:[],weight:Math.max(0,num($('#f-w',P).value)),rest:Math.max(0,Math.round(num($('#f-rest',P).value))),note:$('#f-note',P).value.trim()};
    {const pl=spl.slice(0,o.sets).map(x=>({w:Math.max(0,x.w),r:Math.max(1,Math.round(x.r)||1)}));const uni=pl.every(x=>x.w===pl[0].w&&x.r===pl[0].r);o.setPlan=uni?null:pl;if(pl.length)o.weight=pl[0].w;if(uni&&pl.length&&!o.reps)o.reps=pl[0].r}o.photoId=await commitPhoto(st,e.photoId);if(exId)Object.assign(e,o);else p.exercises.push({id:uid(),...o});save();closeSheet();render()}})}
 
 function histSheet(name){const h=histFor(name);let run=0;const fl=h.map(x=>{const t=top(x.e),pr=run>0&&t>run;run=Math.max(run,t);return pr});
@@ -444,7 +439,7 @@ function bodySheet(id){const L=bodySorted(),b=id?S.body.find(x=>x.id===id):null,
 /* ---------- workout ---------- */
 const cx=()=>W.ex[W.idx];
 const tgR=(ex,i)=>ex.repList&&ex.repList[i]||ex.reps;
-const wus=ex=>ex.warmups||[];
+const wus=ex=>[];
 const inWarm=ex=>{W.wlog=W.wlog||{};W.wskip=W.wskip||{};return!W.wskip[ex.id]&&!(W.log[ex.id]||[]).length&&(W.wlog[ex.id]||[]).length<wus(ex).length};
 function prefill(ex){const L=W.log[ex.id]||[],sp=ex.setPlan&&ex.setPlan[L.length];if(sp)return{w:sp.w,r:sp.r};const rl=ex.repList&&ex.repList[L.length];if(L.length){const l=L[L.length-1];return{w:l.w,r:rl||l.r}}const h=histFor(ex.name);if(h.length){const s0=h[h.length-1].e.sets[0];return{w:Math.max(s0.w,ex.weight||0),r:tgR(ex,0)||s0.r}}return{w:ex.weight||0,r:tgR(ex,0)||10}}
 const cur=()=>{const ex=cx();if(inWarm(ex)){W.wcur=W.wcur||{};const k=(W.wlog[ex.id]||[]).length,sp=wus(ex)[k],c=W.wcur[ex.id];if(c&&c.k===k)return c;return W.wcur[ex.id]={k,w:sp.w,r:sp.r}}return W.cur[ex.id]||(W.cur[ex.id]=prefill(ex))};
@@ -524,7 +519,7 @@ wDec:()=>adj('w',-S.settings.step),wInc:()=>adj('w',S.settings.step),rDec:()=>ad
 applySug:id=>{const c=cur();c.w=+id;$('#wW').value=c.w;saveW();renderWk()},
 setDone:()=>setDone(),zoomClose:()=>closeZoom(),zoomRot:()=>$('#zoom').classList.toggle('rot'),noteToggle:(_,t)=>t.classList.toggle('open'),
 undo:()=>{const ex=cx(),L=W.log[ex.id]||[],G=(W.wlog||{})[ex.id]||[];if(L.length){const l=L.pop();W.cur[ex.id]={w:l.w,r:l.r}}else if(G.length){G.pop();if(W.wskip)delete W.wskip[ex.id];if(W.wcur)delete W.wcur[ex.id]}else return;saveW();renderWk()},
-exHist:()=>histSheet(cx().name),skipWarm:()=>{W.wskip=W.wskip||{};W.wskip[cx().id]=true;saveW();renderWk()},
+delEx:async id=>{const p=curPlan();if(!p)return;const e=p.exercises.find(x=>x.id===id);if(!e)return;if(await ask('حرکت «'+e.name+'» از برنامه حذف بشه؟','حذف کن')){p.exercises=p.exercises.filter(x=>x!==e);photoDel(e.photoId);save()}render()},exHist:()=>histSheet(cx().name),skipWarm:()=>{W.wskip=W.wskip||{};W.wskip[cx().id]=true;saveW();renderWk()},
 prevEx:()=>{if(W.idx>0){W.idx--;saveW();renderWk()}},nextEx:()=>{if(W.idx<W.ex.length-1){W.idx++;saveW();renderWk()}},
 goEx:id=>{W.idx=+id;saveW();renderWk()},
 skipRest:()=>{cancelSched();W.rest=null;saveW();$('#rest').hidden=true},
@@ -534,6 +529,12 @@ function openZoom(src){const z=$('#zoom'),i=$('#zimg');z.classList.remove('rot')
 function closeZoom(){$('#zoom').hidden=true;$('#zimg').removeAttribute('src')}
 $('#zoom').addEventListener('click',e=>{if(e.target.id==='zoom'||e.target.id==='zimg')closeZoom()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#zoom').hidden)closeZoom()});
+let lpT=null,lpX=0,lpY=0,lpFired=false;
+document.addEventListener('pointerdown',e=>{lpFired=false;const r=e.target.closest('.ex[data-do=editEx]');if(!r||e.target.closest('.ord,.exdel'))return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{lpT=null;lpFired=true;$$('.ex.del').forEach(x=>x!==r&&x.classList.remove('del'));r.classList.add('del');try{navigator.vibrate&&navigator.vibrate(25)}catch(_){}},480)});
+document.addEventListener('pointermove',e=>{if(lpT&&(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)){clearTimeout(lpT);lpT=null}});
+['pointerup','pointercancel','scroll'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(lpT);lpT=null},true));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.ex'))e.preventDefault()});
+document.addEventListener('click',e=>{if(lpFired){lpFired=false;e.preventDefault();e.stopPropagation();return}const od=$('.ex.del');if(od&&!e.target.closest('.exdel,#sheet')){od.classList.remove('del');e.preventDefault();e.stopPropagation();return}},true);
 document.addEventListener('click',e=>{const z=e.target.closest('img.zm');if(z&&z.src){e.preventDefault();e.stopPropagation();return openZoom(z.src)}const t=e.target.closest('[data-do]');if(!t)return;const f=ACT[t.dataset.do];if(f){e.preventDefault();f(t.dataset.id,t)}});
 document.addEventListener('input',e=>{if(!W)return;const id=e.target.id;if(id==='wW'||id==='wR'){const c=cur();if(id==='wW')c.w=Math.max(0,num(e.target.value));else c.r=Math.max(0,Math.round(num(e.target.value)));saveW()}});
 document.addEventListener('change',e=>{if(e.target.id==='imp'){const f=e.target.files[0];e.target.value='';if(f)importData(f)}});
