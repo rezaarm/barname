@@ -66,6 +66,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
 .panel{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
 #sheet.on .scrim{opacity:1}#sheet.on .panel{transform:none}
+.shd{position:sticky;top:-20px;z-index:3;display:flex;align-items:center;gap:8px;margin:-20px -18px 14px;padding:12px 12px 10px;background:var(--card);border-bottom:1px solid var(--line);border-radius:24px 24px 0 0}.shd b{flex:1;text-align:center;font-size:17px}.shd .ib{margin:0}.shd .btn{min-height:42px;padding:0 18px}
 .panel h3{font-size:21px;margin:0 0 14px;line-height:1.3}
 .fld{display:block;margin-bottom:12px}.fld>span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:700}
 input,textarea{width:100%;font:inherit;font-size:16px;background:var(--card2);color:var(--ink);border:1.5px solid transparent;border-radius:12px;padding:11px 12px;min-height:48px}
@@ -387,7 +388,7 @@ async function commitPhoto(state,oldId){if(state.blob){const nid=uid();await pho
 
 function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)return;const e=exId?p.exercises.find(x=>x.id===exId):{name:'',sets:3,reps:10,weight:0,rest:90,note:''};if(!e)return;
  const st={id:e.photoId||null,blob:null,removed:false},names=[...new Set([...allNames(),...PRESETS])];
- openSheet(`<h3>${exId?'ویرایش حرکت':'حرکت جدید'}</h3><div id="ph"></div>
+ openSheet(`<div class="shd"><button type="button" class="ib" id="sh-x">${I.back}<span>بستن</span></button><b>${exId?'ویرایش حرکت':'حرکت جدید'}</b><button type="button" class="btn primary sm" id="sh-s">ذخیره</button></div><div id="ph"></div>
  <label class="fld"><span>نام حرکت</span><input id="f-name" list="exn" value="${esc(e.name)}" placeholder="مثلاً پرس سینه هالتر" autocomplete="off"></label><datalist id="exn">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <div class="g2"><label class="fld"><span>تعداد ست</span><input class="num" id="f-sets" inputmode="numeric" value="${e.sets}"></label><label class="fld"><span>وزنه (کیلو)</span><input class="num" id="f-w" inputmode="decimal" value="${e.weight}"></label><label class="fld"><span>تکرار (کمترین)</span><input class="num" id="f-reps" inputmode="numeric" value="${e.reps}"></label><label class="fld"><span>تا (بیشترین، اختیاری)</span><input class="num" id="f-rmax" inputmode="numeric" value="${e.repsMax>e.reps?e.repsMax:''}" placeholder="مثلاً ۲۰"></label></div>
  <div class="fld"><span>ست‌های گرم‌کردنی (اختیاری، جزو آمار حساب نمی‌شن)</span><div id="wul"></div><button type="button" class="btn ghost sm" id="wuadd" style="width:100%">${I.plus} افزودن ست گرم‌کردنی</button></div>
@@ -396,7 +397,7 @@ function exSheet(planId,exId){const p=S.plans.find(x=>x.id===planId);if(!p)retur
  <label class="fld"><span>ملاحظات و نکات فنی (اختیاری)</span><textarea id="f-note" rows="5" placeholder="مثلاً: در پایین‌ترین نقطه کمر از صندلی جدا نشه؛ دامنه رو کوتاه‌تر کن">${esc(e.note||'')}</textarea></label>
  <p class="mute sm" style="margin:-4px 0 4px">وزنه صفر یعنی حرکت با وزن بدن.</p>
  <div class="row2">${exId?'<button class="btn ghost danger-t" id="f-del">حذف حرکت</button>':'<button class="btn ghost" id="f-cancel">انصراف</button>'}<button class="btn primary" id="f-save">ذخیره</button></div>`,P=>{
-  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');let ss=!!e.ss;const wu=(e.warmups||[]).map(x=>({...x}));const drawWU=()=>{$('#wul',P).innerHTML=wu.length?`<div class="wuh"><span></span><span>وزنه (۰ = میله)</span><span>تکرار</span><span>استراحت بعدش (ثانیه)</span><span></span></div>`+wu.map((x,i)=>`<div class="wur"><span>${fa(i+1)}</span><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه"><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار"><input class="num" data-k="rest" data-i="${i}" inputmode="numeric" value="${x.rest}" aria-label="استراحت"><button type="button" class="mini" data-x="${i}" aria-label="حذف">✕</button></div>`).join(''):''};drawWU();
+  photoBox(P,st,'عکس خودت در این حرکت (اختیاری)');$('#sh-x',P).onclick=closeSheet;$('#sh-s',P).onclick=()=>$('#f-save',P).click();let ss=!!e.ss;const wu=(e.warmups||[]).map(x=>({...x}));const drawWU=()=>{$('#wul',P).innerHTML=wu.length?`<div class="wuh"><span></span><span>وزنه (۰ = میله)</span><span>تکرار</span><span>استراحت بعدش (ثانیه)</span><span></span></div>`+wu.map((x,i)=>`<div class="wur"><span>${fa(i+1)}</span><input class="num" data-k="w" data-i="${i}" inputmode="decimal" value="${x.w}" aria-label="وزنه"><input class="num" data-k="r" data-i="${i}" inputmode="numeric" value="${x.r}" aria-label="تکرار"><input class="num" data-k="rest" data-i="${i}" inputmode="numeric" value="${x.rest}" aria-label="استراحت"><button type="button" class="mini" data-x="${i}" aria-label="حذف">✕</button></div>`).join(''):''};drawWU();
   $('#wul',P).oninput=ev=>{const t=ev.target;if(t.dataset.k)wu[+t.dataset.i][t.dataset.k]=num(t.value)};
   $('#wul',P).onclick=ev=>{const b=ev.target.closest('[data-x]');if(b){wu.splice(+b.dataset.x,1);drawWU()}};
   $('#wuadd',P).onclick=()=>{const l=wu[wu.length-1];wu.push(l?{...l}:{w:0,r:10,rest:60});drawWU()};$('#f-ss',P).onclick=ev=>{ss=!ss;ev.currentTarget.classList.toggle('on',ss);ev.currentTarget.setAttribute('aria-checked',ss)};
@@ -420,12 +421,12 @@ function sessSheet(id){const s=S.sessions.find(x=>x.id===id);if(!s)return;const 
  <div class="row2"><button class="btn ghost danger-t" id="sdel">حذف این تمرین</button><button class="btn primary" id="sok">بستن</button></div>`,p=>{$('#sok',p).onclick=closeSheet;$('#sdel',p).onclick=async()=>{if(await ask('این تمرین از تاریخچه و آمار حذف بشه؟','حذف کن')){S.sessions=S.sessions.filter(x=>x!==s);save();render()}}})}
 
 function bodySheet(id){const L=bodySorted(),b=id?S.body.find(x=>x.id===id):null,prev=L.length?L[L.length-1].m:{},st={id:b&&b.photoId||null,blob:null,removed:false};
- openSheet(`<h3>${b?'ویرایش ثبت '+dFmt.format(b.t):'اندازه‌های امروز'}</h3>
+ openSheet(`<div class="shd"><button type="button" class="ib" id="sh-x">${I.back}<span>بستن</span></button><b>${b?'ثبت '+dShort.format(b.t):'اندازه‌های امروز'}</b><button type="button" class="btn primary sm" id="sh-s">ذخیره</button></div>
  <div class="g2">${BM.map(([k,n,u])=>`<label class="fld"><span>${n} (${u})</span><input class="num" data-bm="${k}" inputmode="decimal" value="${b&&b.m[k]>0?b.m[k]:''}" placeholder="${!b&&prev[k]>0?fa(prev[k]):''}"></label>`).join('')}</div>
  <p class="mute sm" style="margin:-4px 0 10px">${b?'':'عددهای کم‌رنگ، اندازه‌های دفعه‌ی قبله. '}فقط هر کدوم رو که اندازه گرفتی پر کن. بازو و ران رو همیشه از یک سمت بگیر.</p>
  <div id="ph"></div>
  <div class="row2">${b?'<button class="btn ghost danger-t" id="bdel">حذف</button>':'<button class="btn ghost" id="bc">انصراف</button>'}<button class="btn primary" id="bs">ذخیره</button></div>`,P=>{
-  photoBox(P,st,'عکس فرم بدن (اختیاری)');
+  photoBox(P,st,'عکس فرم بدن (اختیاری)');$('#sh-x',P).onclick=closeSheet;$('#sh-s',P).onclick=()=>$('#bs',P).click();
   if(b)$('#bdel',P).onclick=async()=>{if(await ask('این ثبت حذف بشه؟','حذف کن')){photoDel(b.photoId);S.body=S.body.filter(x=>x!==b);save();render()}};else $('#bc',P).onclick=closeSheet;
   $('#bs',P).onclick=async()=>{const m={};for(const i of $$('[data-bm]',P)){const v=num(i.value);if(v>0)m[i.dataset.bm]=v}if(!Object.keys(m).length&&!st.blob)return toast('حداقل یکی از اندازه‌ها رو وارد کن');
    const photoId=await commitPhoto(st,b&&b.photoId);if(b){b.m=m;b.photoId=photoId}else{S.body.push({id:uid(),t:Date.now(),m,photoId});if(!m[bmetric])bmetric=m.weight?'weight':Object.keys(m)[0]||bmetric}save();closeSheet();render()}})}
