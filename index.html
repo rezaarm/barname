@@ -391,8 +391,6 @@ function vSettings(){const st=S.settings,sw=k=>`<button class="sw ${st[k]?'on':'
  <div class="li"><div><b>صفحه حین تمرین خاموش نشه</b><small>وقتی صفحه قفل بشه، آیفون نمی‌ذاره بوق پخش بشه</small></div>${sw('wake')}</div>
  <div class="li"><div><b>امتحان صدا</b><small>صدای گوشی رو بالا ببر و امتحان کن</small></div><button class="btn sm" data-do="testSound">پخش بوق</button></div></div>
  <div class="sec"><h4>پشتیبان‌گیری</h4><p class="mute sm" style="margin:0 0 4px">همه‌چیز فقط روی همین گوشی ذخیره می‌شه. هر چند وقت یک بار فایل پشتیبان بگیر و یه جای امن نگهش دار (Files، تلگرام، ایمیل).</p><div class="row2"><button class="btn primary" data-do="export">گرفتن پشتیبان</button><label class="btn ghost">بازیابی از فایل<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
- <div class="sec"><h4>نصب روی آیفون</h4><ol class="steps"><li>این صفحه رو در <b>Safari</b> باز کن.</li><li>دکمه‌ی اشتراک‌گذاری (مربع با فلش رو به بالا) رو بزن.</li><li>گزینه‌ی <b>Add to Home Screen</b> رو انتخاب کن.</li></ol></div>
- <div class="sec"><div class="li first"><div><b>پاک کردن همه‌ی داده‌ها</b><small>برنامه‌ها، تاریخچه، اندازه‌ها و عکس‌ها</small></div><button class="btn sm danger" data-do="wipe">پاک کن</button></div></div>
  ${db?'':'<p class="warn">ذخیره‌سازی در این مرورگر در دسترس نیست؛ داده‌ها با بستن صفحه پاک می‌شن.</p>'}`}
 
 /* ---------- sheets ---------- */
@@ -466,7 +464,7 @@ function histSheet(name){const h=histFor(name);let run=0;const fl=h.map(x=>{cons
 function planMenu(id){const p=S.plans.find(x=>x.id===id);if(!p)return;openSheet(`<h3>${esc(p.name)}</h3><div class="menu"><button class="btn" id="m1">تغییر نام</button><button class="btn" id="m2">ساخت کپی از این برنامه</button><button class="btn ghost danger-t" id="m3">حذف برنامه</button><button class="btn ghost" id="m4">بستن</button></div>`,q=>{
  $('#m1',q).onclick=()=>nameSheet('تغییر نام',p.name,n=>{p.name=n;save();render()});
  $('#m2',q).onclick=async()=>{const np={id:uid(),name:p.name+' (کپی)',exercises:[]};for(const e of p.exercises){const ne={...e,id:uid(),photoId:null};if(e.photoId){const b=await photoGet(e.photoId);if(b){ne.photoId=uid();await photoSet(ne.photoId,b)}}np.exercises.push(ne)}S.plans.push(np);save();closeSheet();nav('plans',{plan:np.id})};
- $('#m3',q).onclick=async()=>{if(await ask('برنامه‌ی «'+p.name+'» حذف بشه؟ تاریخچه و آمار تمرین‌ها می‌مونه.','حذف کن')){for(const e of p.exercises)photoDel(e.photoId);S.plans=S.plans.filter(x=>x!==p);save();nav('plans')}};
+ $('#m3',q).onclick=async()=>{if(await ask('برنامه‌ی «'+p.name+'» با همه‌ی تاریخچه و آمارش حذف بشه؟','حذف کن')){for(const e of p.exercises)photoDel(e.photoId);S.plans=S.plans.filter(x=>x!==p);S.sessions=S.sessions.filter(x=>x.planId!==p.id);save();nav('plans')}};
  $('#m4',q).onclick=closeSheet})}
 
 function sessSheet(id){const s=S.sessions.find(x=>x.id===id);if(!s)return;const v=s.entries.reduce((a,e)=>a+vol(e),0),n=s.entries.reduce((a,e)=>a+e.sets.length,0);
