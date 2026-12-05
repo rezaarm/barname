@@ -385,7 +385,6 @@ function vBody(){const L=bodySorted();const used=BM.filter(b=>L.some(x=>x.m[b[0]
 
 function vSettings(){const st=S.settings,sw=k=>`<button class="sw ${st[k]?'on':''}" data-do="toggle" data-id="${k}" role="switch" aria-checked="${!!st[k]}"><i></i></button>`;
  return `<header class="hd"><p class="kick">دفتر تمرین</p><h1 class="ttl">تنظیمات</h1></header>
- <div class="sec"><h4>گام کم و زیاد کردن وزنه</h4><div class="chips">${[1,1.25,2.5,5].map(v=>`<button class="chip ${st.step===v?'on':''}" data-do="setStep" data-id="${v}">${fa(v)} کیلو</button>`).join('')}</div></div>
  <div class="sec"><h4>صدا و صفحه</h4>
  <div class="li first"><div><b>بوق پایان استراحت</b><small>یک بوق در پایان استراحت</small></div>${sw('sound')}</div>
  <div class="li"><div><b>بوق حتی در حالت سایلنت</b><small>روشن باشه، صدا حتی با کلید سایلنت پخش می‌شه، ولی آهنگی که گوش می‌دی ممکنه موقع بوق قطع بشه</small></div>${sw('loud')}</div>
