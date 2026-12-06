@@ -436,7 +436,7 @@ function exSheet(planId,exId,opt){opt=opt||{};const p=S.plans.find(x=>x.id===pla
     if(S.settings.qtimer!==false&&sec>0)startQT(sec,e.id,i,back);else if(back)back()}};
   if($('#spl',P)){drawSP();const L=$('#spl',P);
    L.addEventListener('pointerdown',()=>unlock());
-   L.oninput=ev=>{const t=ev.target;if(!t.dataset.k)return;const i=+t.dataset.i;rows[i][t.dataset.k]=t.value;rows[i].edited=true;clearTimeout(cT);cT=setTimeout(()=>commit(i),1200)};
+   L.oninput=ev=>{const t=ev.target;if(!t.dataset.k)return;const i=+t.dataset.i;rows[i][t.dataset.k]=t.value;rows[i].edited=true;if(t.dataset.k==='r'&&t.value.replace(/[^0-9۰-۹٠-٩]/g,'').length>=2&&String(rows[i].w).trim()===''){const wi=$(`[data-i="${i}"][data-k="w"]`,L);if(wi)wi.focus()}clearTimeout(cT);cT=setTimeout(()=>commit(i),1200)};
    L.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.k){clearTimeout(cT);commit(+t.dataset.i)}});
    L.onclick=ev=>{const c=ev.target.closest('.qt.run');if(c){stopQT();c.textContent='✓'}};
    $('#qt-sw',P).onclick=ev=>{const on=S.settings.qtimer===false;S.settings.qtimer=on;save();ev.currentTarget.classList.toggle('on',on);ev.currentTarget.setAttribute('aria-checked',on);if(!on&&QT&&QT.ex===e.id){stopQT();drawSP()}};
