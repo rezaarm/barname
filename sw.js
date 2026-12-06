@@ -1,19 +1,22 @@
-const C='gymlog-v4';
+const C='gymlog-v5',P='gymlog-v';
 const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const SCOPE=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+const mine=u=>{const p=new URL(u).pathname;return p===SCOPE||p===SCOPE+'index.html'};
 self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET'||new URL(req.url).origin!==location.origin)return;
   if(req.mode==='navigate'){
-    // network first (so updates show on the next open), cache when offline or slow
+    if(!mine(req.url))return; // pages outside this app (e.g. another copy in a sub-folder) are not ours
     e.respondWith(timeout(fetch(req,{cache:'no-store'}),3500).then(r=>{
       if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put('./index.html',cp))}
       return r;
-    }).catch(()=>caches.match('./index.html')));
+    }).catch(()=>caches.match('./index.html',{cacheName:C})));
     return;
   }
+  const p=new URL(req.url).pathname;if(!p.startsWith(SCOPE)||p.slice(SCOPE.length).includes('/'))return;
   e.respondWith(caches.open(C).then(async c=>{
     const hit=await c.match(req,{ignoreSearch:true});
     const net=fetch(req).then(r=>{if(r.ok)c.put(req,r.clone());return r}).catch(()=>null);
