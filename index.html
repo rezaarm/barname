@@ -392,7 +392,7 @@ function vSettings(){const st=S.settings,sw=k=>`<button class="sw ${st[k]?'on':'
  <div class="li"><div><b>بوق حتی در حالت سایلنت</b><small>روشن باشه، صدا حتی با کلید سایلنت پخش می‌شه، ولی آهنگی که گوش می‌دی ممکنه موقع بوق قطع بشه</small></div>${sw('loud')}</div>
  <div class="li"><div><b>صفحه حین تمرین خاموش نشه</b><small>وقتی صفحه قفل بشه، آیفون نمی‌ذاره بوق پخش بشه</small></div>${sw('wake')}</div>
  <div class="li"><div><b>امتحان صدا</b><small>صدای گوشی رو بالا ببر و امتحان کن</small></div><button class="btn sm" data-do="testSound">پخش بوق</button></div></div>
- <div class="sec"><h4>پشتیبان‌گیری</h4><p class="mute sm" style="margin:0 0 4px">همه‌چیز فقط روی همین گوشی ذخیره می‌شه. هر چند وقت یک بار فایل پشتیبان بگیر و یه جای امن نگهش دار (Files، تلگرام، ایمیل).</p><div class="row2"><button class="btn primary" data-do="export">گرفتن پشتیبان</button><label class="btn ghost">بازیابی از فایل<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
+ <div class="sec"><h4>پشتیبان‌گیری</h4><p class="mute sm" style="margin:0 0 4px">همه‌چیز فقط روی همین گوشی ذخیره می‌شه. هر چند وقت یک بار فایل پشتیبان بگیر و یه جای امن نگهش دار (Files، تلگرام، ایمیل).</p><div class="row2"><button class="btn primary" data-do="export">گرفتن پشتیبان</button><label class="btn ghost">بازیابی از فایل<input type="file" id="imp" hidden></label></div></div>
  <div class="sec"><div class="li first"><div><b>پاک کردن همه‌ی داده‌ها</b><small>برنامه‌ها، تاریخچه، اندازه‌ها و عکس‌ها</small></div><button class="btn sm danger" data-do="wipe">پاک کن</button></div></div>
  ${db?'':'<p class="warn">ذخیره‌سازی در این مرورگر در دسترس نیست؛ داده‌ها با بستن صفحه پاک می‌شن.</p>'}`}
 
@@ -562,11 +562,15 @@ async function finishWk(){const entries=W.ex.map(e=>({exId:e.id,name:e.name,sets
 function adj(k,d){const c=cur();if(k==='w'){c.w=Math.max(0,Math.round((num($('#wW').value)+d)*100)/100);$('#wW').value=c.w}else{c.r=Math.max(0,Math.round(num($('#wR').value))+d);$('#wR').value=c.r}saveW()}
 function mvPlan(id,d){const i=S.plans.findIndex(p=>p.id===id),j=i+d;if(i<0||j<0||j>=S.plans.length)return;[S.plans[i],S.plans[j]]=[S.plans[j],S.plans[i]];save();render()}
 function mv(id,d){const p=curPlan();if(!p)return;const i=p.exercises.findIndex(e=>e.id===id),j=i+d;if(i<0||j<0||j>=p.exercises.length)return;[p.exercises[i],p.exercises[j]]=[p.exercises[j],p.exercises[i]];save();render()}
+const BK=new TextEncoder().encode('dT#7q!vR2-gymlog-Zx9');
+const bxor=u=>{for(let i=0;i<u.length;i++)u[i]^=BK[i%BK.length]^((i*131+17)&255);return u};
+async function packBackup(json){let b=new TextEncoder().encode(json),fl=0;try{if(window.CompressionStream){b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());fl=1}}catch(e){fl=0;b=new TextEncoder().encode(json)}const o=new Uint8Array(5+b.length);o.set([0x44,0x46,0x54,0x31,fl]);o.set(bxor(b),5);return o}
+async function unpackBackup(buf){const u=new Uint8Array(buf);if(u.length>5&&u[0]===0x44&&u[1]===0x46&&u[2]===0x54&&u[3]===0x31){let b=bxor(u.slice(5));if(u[4]===1)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return new TextDecoder().decode(b)}return new TextDecoder().decode(u)}
 async function exportData(){try{const photos={},ids=new Set();for(const p of S.plans)for(const e of p.exercises)e.photoId&&ids.add(e.photoId);for(const b of S.body)b.photoId&&ids.add(b.photoId);for(const id of ids){const b=await photoGet(id);if(b)photos[id]=await b2d(b)}
- const name='gym-backup-'+new Date().toISOString().slice(0,10)+'.json',json=JSON.stringify({app:'gymlog',v:1,at:Date.now(),state:S,photos}),file=new File([json],name,{type:'application/json'});
+ const name='daftar-tamrin-'+new Date().toISOString().slice(0,10)+'.daftar',json=JSON.stringify({app:'gymlog',v:1,at:Date.now(),state:S,photos}),file=new File([await packBackup(json)],name,{type:'application/octet-stream'});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();toast('فایل پشتیبان آماده شد')}catch(e){toast('گرفتن پشتیبان ممکن نشد')}}
-async function importData(f){try{const d=JSON.parse(await f.text());if(d.app!=='gymlog'||!d.state||!Array.isArray(d.state.plans))throw 0;if(!await ask('همه‌ی داده‌های فعلی با فایل پشتیبان جایگزین بشه؟','جایگزین کن'))return;
+async function importData(f){try{const d=JSON.parse(await unpackBackup(await f.arrayBuffer()));if(d.app!=='gymlog'||!d.state||!Array.isArray(d.state.plans))throw 0;if(!await ask('همه‌ی داده‌های فعلی با فایل پشتیبان جایگزین بشه؟','جایگزین کن'))return;
  if(db)await tx('photos','readwrite',s=>s.clear());memPhotos.clear();urlC.clear();for(const[id,u]of Object.entries(d.photos||{}))await photoSet(id,d2b(u));
  S={plans:d.state.plans||[],sessions:d.state.sessions||[],body:d.state.body||[],settings:{...DEF,...(d.state.settings||{})}};await kvSet('state',S);nav('plans');toast('بازیابی انجام شد')}catch(e){toast('این فایل پشتیبان معتبر نیست')}}
 const ACT={
