@@ -608,11 +608,18 @@ document.addEventListener('focusin',e=>{if(e.target.matches('.ctl input,.num'))s
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){clearTimeout(saveT);kvSet('state',S).catch(()=>{});if(W)saveW()}else{if(QT){if(QT.end>Date.now())schedQT();else cancelSched();updQT()}}if(document.visibilityState==='visible'&&W){if(!$('#wk').hidden)wake();if(W.rest){if(W.rest.end>Date.now())scheduleRest();else cancelSched()}tickRest()}});
 setInterval(()=>{if(QT)updQT();if(!W)return;if(!$('#wk').hidden){const c=$('#wclock');if(c)c.textContent=clk(Date.now()-W.start)}if(W.rest)tickRest()},250);
 
+async function track(){try{if(location.hostname!=='rezaarm.github.io'||navigator.onLine===false)return;
+ const counted=await kvGet('devCounted'),base=location.pathname.replace(/[^/]*$/,''),orig=location.pathname+location.search+location.hash,tag=counted?'open':'new-device';
+ let done=false;const restore=()=>{if(done)return;done=true;try{history.replaceState(history.state,'',orig)}catch(_){}};
+ history.replaceState(history.state,'',base+tag);
+ const sc=document.createElement('script');sc.src='https://statsfa.com/js/script.js';sc.async=true;sc.defer=true;sc.id='ZwSg9rf6GA';sc.setAttribute('data-host','https://statsfa.com');sc.setAttribute('data-dnt','false');
+ sc.onload=()=>{setTimeout(restore,3000);if(!counted)kvSet('devCounted',Date.now()).catch(()=>{})};sc.onerror=restore;setTimeout(restore,9000);document.addEventListener('visibilitychange',restore,{once:true});
+ document.head.appendChild(sc)}catch(e){}}
 (async()=>{try{db=await idb()}catch(e){db=null}
  try{const s=await kvGet('state');if(s)S={...S,...s,settings:{...DEF,...(s.settings||{})}};S.body=S.body||[]}catch(e){}
  try{W=await kvGet('active');if(W&&W.rest&&W.rest.end<Date.now())W.rest=null}catch(e){W=null}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
- render();
+ render();track();
  try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})();
 }
 </script>
