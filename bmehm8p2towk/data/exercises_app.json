@@ -1,0 +1,6414 @@
+{
+ "version": "X2-data-1",
+ "about_fa": "کتابخانهٔ حرکات دفتر تمرین. هر حرکت: primary = ماهیچه‌های اصلی (قرمز)، secondary = کمکی (زرد)، image = کد تصویر (images/male|female/<image>.png). شناسه‌های ترکیبی با expands_to باز می‌شوند. فقط ماهیچه‌های stats_row=true در آمار سطر دارند (۳۹ تا، تصویر images/muscles/<id>.png).",
+ "paths": {
+  "exercise_image": "images/{gender}/{image}.png",
+  "muscle_image": "images/muscles/{id}.png",
+  "avatar": "images/avatars/{gender}.png",
+  "genders": [
+   "male",
+   "female"
+  ],
+  "default_gender": "male"
+ },
+ "muscle_groups": [
+  {
+   "id": "g_chest",
+   "name_fa": "سینه",
+   "order": 1
+  },
+  {
+   "id": "g_shoulders",
+   "name_fa": "سرشانه",
+   "order": 2
+  },
+  {
+   "id": "g_back",
+   "name_fa": "پشت و زیربغل",
+   "order": 3
+  },
+  {
+   "id": "g_traps",
+   "name_fa": "کول (ذوزنقه بالایی)",
+   "order": 4
+  },
+  {
+   "id": "g_neck",
+   "name_fa": "گردن",
+   "order": 5
+  },
+  {
+   "id": "g_biceps",
+   "name_fa": "جلو بازو",
+   "order": 6
+  },
+  {
+   "id": "g_triceps",
+   "name_fa": "پشت بازو",
+   "order": 7
+  },
+  {
+   "id": "g_forearms",
+   "name_fa": "ساعد",
+   "order": 8
+  },
+  {
+   "id": "g_abs",
+   "name_fa": "شکم و پهلو",
+   "order": 9
+  },
+  {
+   "id": "g_lower_back",
+   "name_fa": "فیله کمر",
+   "order": 10
+  },
+  {
+   "id": "g_glutes",
+   "name_fa": "باسن",
+   "order": 11
+  },
+  {
+   "id": "g_quads",
+   "name_fa": "جلو ران",
+   "order": 12
+  },
+  {
+   "id": "g_hamstrings",
+   "name_fa": "پشت ران",
+   "order": 13
+  },
+  {
+   "id": "g_adductors",
+   "name_fa": "داخل ران",
+   "order": 14
+  },
+  {
+   "id": "g_hip_flexors",
+   "name_fa": "خم‌کننده‌های لگن",
+   "order": 15
+  },
+  {
+   "id": "g_calves",
+   "name_fa": "ساق پا",
+   "order": 16
+  }
+ ],
+ "muscles": [
+  {
+   "id": "chest",
+   "name_fa": "سینه‌ای بزرگ",
+   "name_en": "Pectoralis Major",
+   "group": "g_chest",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "chest.png"
+  },
+  {
+   "id": "upper_chest",
+   "name_fa": "بالاسینه – بخش ترقوه‌ای سینه",
+   "name_en": "Upper Chest",
+   "group": "g_chest",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "upper_chest.png"
+  },
+  {
+   "id": "lower_chest",
+   "name_fa": "زیرسینه – بخش پایینی سینه",
+   "name_en": "Lower Chest",
+   "group": "g_chest",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "lower_chest.png"
+  },
+  {
+   "id": "serratus",
+   "name_fa": "دندانه‌ای قدامی",
+   "name_en": "Serratus Anterior",
+   "group": "g_chest",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "serratus.png"
+  },
+  {
+   "id": "front_delt",
+   "name_fa": "جلو سرشانه",
+   "name_en": "Anterior Deltoid",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "front_delt.png"
+  },
+  {
+   "id": "side_delt",
+   "name_fa": "سرشانه میانی",
+   "name_en": "Lateral Deltoid",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "side_delt.png"
+  },
+  {
+   "id": "rear_delt",
+   "name_fa": "پشت سرشانه",
+   "name_en": "Posterior Deltoid",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "rear_delt.png"
+  },
+  {
+   "id": "delts",
+   "name_fa": "سرشانه – هر سه بخش",
+   "name_en": "Deltoids",
+   "group": "g_shoulders",
+   "expands_to": [
+    "front_delt",
+    "side_delt",
+    "rear_delt"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "supraspinatus",
+   "name_fa": "فوق‌خاری",
+   "name_en": "Supraspinatus",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "supraspinatus.png"
+  },
+  {
+   "id": "infraspinatus",
+   "name_fa": "تحت‌خاری و گرد کوچک",
+   "name_en": "Infraspinatus & Teres Minor",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "infraspinatus.png"
+  },
+  {
+   "id": "subscap",
+   "name_fa": "زیرکتفی",
+   "name_en": "Subscapularis",
+   "group": "g_shoulders",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "subscap.png"
+  },
+  {
+   "id": "rotator",
+   "name_fa": "چرخاننده‌های شانه / روتاتور کاف",
+   "name_en": "Rotator Cuff",
+   "group": "g_shoulders",
+   "expands_to": [
+    "infraspinatus"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "lats",
+   "name_fa": "پشتی بزرگ",
+   "name_en": "Latissimus Dorsi",
+   "group": "g_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "lats.png"
+  },
+  {
+   "id": "teres",
+   "name_fa": "گرد بزرگ",
+   "name_en": "Teres Major",
+   "group": "g_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "teres.png"
+  },
+  {
+   "id": "rhomboids",
+   "name_fa": "رومبوئید",
+   "name_en": "Rhomboids",
+   "group": "g_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "rhomboids.png"
+  },
+  {
+   "id": "mid_traps",
+   "name_fa": "ذوزنقه میانی",
+   "name_en": "Middle Trapezius",
+   "group": "g_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "mid_traps.png"
+  },
+  {
+   "id": "lower_traps",
+   "name_fa": "ذوزنقه پایینی",
+   "name_en": "Lower Trapezius",
+   "group": "g_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "lower_traps.png"
+  },
+  {
+   "id": "upper_traps",
+   "name_fa": "ذوزنقه بالایی",
+   "name_en": "Upper Trapezius",
+   "group": "g_traps",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "upper_traps.png"
+  },
+  {
+   "id": "traps",
+   "name_fa": "ذوزنقه",
+   "name_en": "Trapezius",
+   "group": "g_traps",
+   "expands_to": [
+    "upper_traps",
+    "mid_traps"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "levator",
+   "name_fa": "گوشه‌ای کتف",
+   "name_en": "Levator Scapulae",
+   "group": "g_traps",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "levator.png"
+  },
+  {
+   "id": "neck",
+   "name_fa": "عضلات گردن – خم‌کننده و بازکننده",
+   "name_en": "Neck Flexors & Extensors",
+   "group": "g_neck",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "neck.png"
+  },
+  {
+   "id": "biceps",
+   "name_fa": "دوسر بازو",
+   "name_en": "Biceps Brachii",
+   "group": "g_biceps",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "biceps.png"
+  },
+  {
+   "id": "brachialis",
+   "name_fa": "بازویی",
+   "name_en": "Brachialis",
+   "group": "g_biceps",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "brachialis.png"
+  },
+  {
+   "id": "triceps",
+   "name_fa": "سه‌سر بازو",
+   "name_en": "Triceps Brachii",
+   "group": "g_triceps",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "triceps.png"
+  },
+  {
+   "id": "triceps_long",
+   "name_fa": "سه‌سر بازو – سر بلند",
+   "name_en": "Triceps Long Head",
+   "group": "g_triceps",
+   "expands_to": [
+    "triceps"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "brachiorad",
+   "name_fa": "بازویی-زنداعلایی",
+   "name_en": "Brachioradialis",
+   "group": "g_forearms",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "brachiorad.png"
+  },
+  {
+   "id": "wrist_flex",
+   "name_fa": "خم‌کننده‌های مچ و انگشتان",
+   "name_en": "Wrist & Finger Flexors",
+   "group": "g_forearms",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "wrist_flex.png"
+  },
+  {
+   "id": "wrist_ext",
+   "name_fa": "بازکننده‌های مچ",
+   "name_en": "Wrist Extensors",
+   "group": "g_forearms",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "wrist_ext.png"
+  },
+  {
+   "id": "forearm_all",
+   "name_fa": "عضلات ساعد و گیرایی",
+   "name_en": "Forearm & Grip Muscles",
+   "group": "g_forearms",
+   "expands_to": [
+    "wrist_flex",
+    "wrist_ext",
+    "brachiorad"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "grip",
+   "name_fa": "ساعد – گرفتن",
+   "name_en": "Forearm Grip",
+   "group": "g_forearms",
+   "expands_to": [
+    "wrist_flex"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "abs",
+   "name_fa": "راست شکمی",
+   "name_en": "Rectus Abdominis",
+   "group": "g_abs",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "abs.png"
+  },
+  {
+   "id": "obliques",
+   "name_fa": "مورب‌های شکم / پهلو",
+   "name_en": "Obliques",
+   "group": "g_abs",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "obliques.png"
+  },
+  {
+   "id": "tva",
+   "name_fa": "عرضی شکم / شکم عمقی",
+   "name_en": "Transverse Abdominis",
+   "group": "g_abs",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "tva.png"
+  },
+  {
+   "id": "erectors",
+   "name_fa": "فیله کمر / راست‌کننده ستون مهره",
+   "name_en": "Erector Spinae",
+   "group": "g_lower_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "erectors.png"
+  },
+  {
+   "id": "ql",
+   "name_fa": "مربع کمری",
+   "name_en": "Quadratus Lumborum",
+   "group": "g_lower_back",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "ql.png"
+  },
+  {
+   "id": "glutes",
+   "name_fa": "سرینی بزرگ / باسن",
+   "name_en": "Gluteus Maximus",
+   "group": "g_glutes",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "glutes.png"
+  },
+  {
+   "id": "glute_med",
+   "name_fa": "سرینی میانی و کوچک",
+   "name_en": "Gluteus Medius & Minimus",
+   "group": "g_glutes",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "glute_med.png"
+  },
+  {
+   "id": "tfl",
+   "name_fa": "کشنده پهن‌نیام",
+   "name_en": "Tensor Fasciae Latae",
+   "group": "g_glutes",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "tfl.png"
+  },
+  {
+   "id": "quads",
+   "name_fa": "چهارسر ران",
+   "name_en": "Quadriceps",
+   "group": "g_quads",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "quads.png"
+  },
+  {
+   "id": "rect_fem",
+   "name_fa": "راست رانی",
+   "name_en": "Rectus Femoris",
+   "group": "g_quads",
+   "expands_to": [
+    "quads"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "hams",
+   "name_fa": "همسترینگ / پشت ران",
+   "name_en": "Hamstrings",
+   "group": "g_hamstrings",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "hams.png"
+  },
+  {
+   "id": "adductors",
+   "name_fa": "نزدیک‌کننده‌های ران / داخل ران",
+   "name_en": "Adductors",
+   "group": "g_adductors",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "adductors.png"
+  },
+  {
+   "id": "hip_flex",
+   "name_fa": "خم‌کننده‌های لگن",
+   "name_en": "Hip Flexors / Iliopsoas",
+   "group": "g_hip_flexors",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "hip_flex.png"
+  },
+  {
+   "id": "gastroc",
+   "name_fa": "دوقلو / ساق",
+   "name_en": "Gastrocnemius",
+   "group": "g_calves",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "gastroc.png"
+  },
+  {
+   "id": "soleus",
+   "name_fa": "نعلی / ساق عمقی",
+   "name_en": "Soleus",
+   "group": "g_calves",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "soleus.png"
+  },
+  {
+   "id": "calves",
+   "name_fa": "ساق پا",
+   "name_en": "Calves",
+   "group": "g_calves",
+   "expands_to": [
+    "gastroc",
+    "soleus"
+   ],
+   "stats_row": false,
+   "image": null
+  },
+  {
+   "id": "tib",
+   "name_fa": "درشت‌نی قدامی / جلو ساق",
+   "name_en": "Tibialis Anterior",
+   "group": "g_calves",
+   "expands_to": null,
+   "stats_row": true,
+   "image": "tib.png"
+  }
+ ],
+ "exercises": [
+  {
+   "id": 1,
+   "name_fa": "پرس سینه هالتر",
+   "name_en": "Barbell Bench Press",
+   "other_names": [
+    "Flat Bench Press"
+   ],
+   "group": "سینه",
+   "equipment": "هالتر + نیمکت صاف",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 2,
+   "name_fa": "پرس سینه دمبل",
+   "name_en": "Dumbbell Bench Press",
+   "other_names": [
+    "Flat Dumbbell Press"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت صاف",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 3,
+   "name_fa": "پرس سینه اسمیت",
+   "name_en": "Smith Machine Bench Press",
+   "other_names": [
+    "Smith Flat Bench Press"
+   ],
+   "group": "سینه",
+   "equipment": "اسمیت + نیمکت صاف",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 4,
+   "name_fa": "پرس سینه دستگاه",
+   "name_en": "Machine Chest Press",
+   "other_names": [
+    "Chest Press",
+    "Seated Chest Press",
+    "Vertical Chest Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 5,
+   "name_fa": "پرس سینه هامر (همر) / صفحه‌خور",
+   "name_en": "Plate-Loaded Chest Press",
+   "other_names": [
+    "Iso-Lateral Chest Press",
+    "Iso-Lateral Bench Press (Hammer Strength)"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 6,
+   "name_fa": "پرس سینه دستگاه چندکاره",
+   "name_en": "Multi-Press Machine (Chest)",
+   "other_names": [
+    "Multi Press",
+    "Chest–Incline–Shoulder Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه چندکاره",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 7,
+   "name_fa": "پرس سینه سیم‌کش",
+   "name_en": "Cable Chest Press",
+   "other_names": [
+    "Standing Cable Press"
+   ],
+   "group": "سینه",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 8,
+   "name_fa": "پرس سینه دمبل چسبیده (هکس پرس)",
+   "name_en": "Dumbbell Squeeze Press",
+   "other_names": [
+    "Hex Press"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت صاف",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 9,
+   "name_fa": "شنا سوئدی",
+   "name_en": "Push-up",
+   "other_names": [
+    "Press-up"
+   ],
+   "group": "سینه",
+   "equipment": "وزن بدن",
+   "image": "C01",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 10,
+   "name_fa": "پرس بالاسینه هالتر",
+   "name_en": "Incline Barbell Bench Press",
+   "other_names": [
+    "Incline Bench Press"
+   ],
+   "group": "سینه",
+   "equipment": "هالتر + نیمکت شیب مثبت",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 11,
+   "name_fa": "پرس بالاسینه دمبل",
+   "name_en": "Incline Dumbbell Press",
+   "other_names": [
+    "Incline DB Press"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت شیب مثبت",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 12,
+   "name_fa": "پرس بالاسینه اسمیت",
+   "name_en": "Smith Machine Incline Press",
+   "other_names": [
+    "Smith Incline Press"
+   ],
+   "group": "سینه",
+   "equipment": "اسمیت + نیمکت شیب مثبت",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 13,
+   "name_fa": "پرس بالاسینه دستگاه",
+   "name_en": "Incline Machine Chest Press",
+   "other_names": [
+    "Incline Chest Press",
+    "Incline Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 14,
+   "name_fa": "پرس بالاسینه هامر (همر)",
+   "name_en": "Plate-Loaded Incline Press",
+   "other_names": [
+    "Iso-Lateral Incline Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 15,
+   "name_fa": "شنا پا بالا (پا روی نیمکت)",
+   "name_en": "Decline Push-up",
+   "other_names": [
+    "Feet-Elevated Push-up"
+   ],
+   "group": "سینه",
+   "equipment": "وزن بدن + نیمکت",
+   "image": "C02",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps"
+   ]
+  },
+  {
+   "id": 16,
+   "name_fa": "پرس زیرسینه هالتر",
+   "name_en": "Decline Barbell Bench Press",
+   "other_names": [
+    "Decline Bench Press"
+   ],
+   "group": "سینه",
+   "equipment": "هالتر + نیمکت شیب منفی",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 17,
+   "name_fa": "پرس زیرسینه دمبل",
+   "name_en": "Decline Dumbbell Press",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت شیب منفی",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 18,
+   "name_fa": "پرس زیرسینه اسمیت",
+   "name_en": "Smith Machine Decline Press",
+   "other_names": [
+    "Smith Decline Press"
+   ],
+   "group": "سینه",
+   "equipment": "اسمیت + نیمکت شیب منفی",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 19,
+   "name_fa": "پرس زیرسینه دستگاه",
+   "name_en": "Decline Machine Chest Press",
+   "other_names": [
+    "Decline Chest Press",
+    "Decline Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 20,
+   "name_fa": "پرس زیرسینه هامر (همر)",
+   "name_en": "Plate-Loaded Decline Press",
+   "other_names": [
+    "Iso-Lateral Decline Press"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 21,
+   "name_fa": "دیپ سینه / پارالل سینه (بدن خم به جلو)",
+   "name_en": "Chest Dip",
+   "other_names": [
+    "Dips",
+    "Parallel Bar Dip"
+   ],
+   "group": "سینه",
+   "equipment": "پارالل",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 22,
+   "name_fa": "دیپ سینه وزنه‌دار",
+   "name_en": "Weighted Chest Dip",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "پارالل + کمربند وزنه",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 23,
+   "name_fa": "دیپ دستگاه کمکی",
+   "name_en": "Assisted Dip Machine",
+   "other_names": [
+    "Assisted Chin / Dip",
+    "Gravitron"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه بارفیکس و دیپ کمکی",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 24,
+   "name_fa": "شنا دست بالا (دست روی نیمکت)",
+   "name_en": "Incline Push-up",
+   "other_names": [
+    "Hands-Elevated Push-up"
+   ],
+   "group": "سینه",
+   "equipment": "وزن بدن + نیمکت",
+   "image": "C03",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 25,
+   "name_fa": "پرس سینه هالتر روی زمین",
+   "name_en": "Barbell Floor Press",
+   "other_names": [
+    "Floor Press"
+   ],
+   "group": "سینه",
+   "equipment": "هالتر",
+   "image": "C08",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 26,
+   "name_fa": "پرس سینه دمبل روی زمین",
+   "name_en": "Dumbbell Floor Press",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "دمبل",
+   "image": "C08",
+   "primary": [
+    "chest",
+    "triceps"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 27,
+   "name_fa": "قفسه سینه دمبل",
+   "name_en": "Dumbbell Fly",
+   "other_names": [
+    "Flat Dumbbell Flye"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت صاف",
+   "image": "C04",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 28,
+   "name_fa": "پک دک / قفسه سینه دستگاه (پروانه)",
+   "name_en": "Pec Deck",
+   "other_names": [
+    "Pec Fly",
+    "Butterfly",
+    "Pectoral Fly / Rear Deltoid",
+    "Pectoral"
+   ],
+   "group": "سینه",
+   "equipment": "دستگاه",
+   "image": "C04",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 29,
+   "name_fa": "کراس اور از وسط (هم‌سطح سینه)",
+   "name_en": "Cable Fly (Mid-Height)",
+   "other_names": [
+    "Cable Fly",
+    "Cable Crossover"
+   ],
+   "group": "سینه",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "C04",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 30,
+   "name_fa": "قفسه سیم‌کش تک دست",
+   "name_en": "Single-Arm Cable Fly",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "سیم‌کش",
+   "image": "C04",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 31,
+   "name_fa": "پرس اسوند (فشردن صفحه جلوی سینه)",
+   "name_en": "Svend Press",
+   "other_names": [
+    "Plate Squeeze Press"
+   ],
+   "group": "سینه",
+   "equipment": "صفحه وزنه",
+   "image": "C04",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 32,
+   "name_fa": "قفسه بالاسینه دمبل",
+   "name_en": "Incline Dumbbell Fly",
+   "other_names": [
+    "Incline Flye"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت شیب مثبت",
+   "image": "C05",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 33,
+   "name_fa": "کراس اور از پایین",
+   "name_en": "Low-to-High Cable Fly",
+   "other_names": [
+    "Low Cable Crossover"
+   ],
+   "group": "سینه",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "C05",
+   "primary": [
+    "upper_chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 34,
+   "name_fa": "قفسه زیرسینه دمبل",
+   "name_en": "Decline Dumbbell Fly",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت شیب منفی",
+   "image": "C06",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 35,
+   "name_fa": "کراس اور از بالا",
+   "name_en": "Cable Crossover (High to Low)",
+   "other_names": [
+    "Standing Cable Fly",
+    "High Cable Crossover"
+   ],
+   "group": "سینه",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "C06",
+   "primary": [
+    "lower_chest"
+   ],
+   "secondary": [
+    "front_delt"
+   ]
+  },
+  {
+   "id": 36,
+   "name_fa": "پلاور دمبل",
+   "name_en": "Dumbbell Pullover",
+   "other_names": [
+    "Pullover"
+   ],
+   "group": "سینه",
+   "equipment": "دمبل + نیمکت صاف",
+   "image": "C07",
+   "primary": [
+    "chest",
+    "lats"
+   ],
+   "secondary": [
+    "triceps_long",
+    "teres",
+    "serratus"
+   ]
+  },
+  {
+   "id": 37,
+   "name_fa": "پلاور هالتر",
+   "name_en": "Barbell Pullover",
+   "other_names": [],
+   "group": "سینه",
+   "equipment": "هالتر + نیمکت صاف",
+   "image": "C07",
+   "primary": [
+    "chest",
+    "lats"
+   ],
+   "secondary": [
+    "triceps_long",
+    "teres",
+    "serratus"
+   ]
+  },
+  {
+   "id": 38,
+   "name_fa": "مشت سیم‌کش (دندانه‌ای)",
+   "name_en": "Cable Serratus Punch",
+   "other_names": [
+    "Serratus Punch"
+   ],
+   "group": "سینه",
+   "equipment": "سیم‌کش",
+   "image": "C09",
+   "primary": [
+    "serratus"
+   ],
+   "secondary": [
+    "front_delt",
+    "chest"
+   ]
+  },
+  {
+   "id": 39,
+   "name_fa": "شنای کتف (دندانه‌ای)",
+   "name_en": "Scapular Push-up",
+   "other_names": [
+    "Push-up Plus"
+   ],
+   "group": "سینه",
+   "equipment": "وزن بدن",
+   "image": "C09",
+   "primary": [
+    "serratus"
+   ],
+   "secondary": [
+    "front_delt",
+    "chest"
+   ]
+  },
+  {
+   "id": 40,
+   "name_fa": "بارفیکس دست باز",
+   "name_en": "Wide-Grip Pull-up",
+   "other_names": [
+    "Pull-up"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "میله بارفیکس (± وزنه)",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 41,
+   "name_fa": "بارفیکس دست موازی (چکشی)",
+   "name_en": "Neutral-Grip Pull-up",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "میله بارفیکس با دستهٔ موازی",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 42,
+   "name_fa": "بارفیکس کمکی (دستگاه)",
+   "name_en": "Assisted Pull-up Machine",
+   "other_names": [
+    "Assisted Chin / Dip",
+    "Gravitron"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه بارفیکس و دیپ کمکی",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 43,
+   "name_fa": "زیربغل سیم‌کش از جلو دست باز / لت",
+   "name_en": "Wide-Grip Lat Pulldown",
+   "other_names": [
+    "Lat Pulldown",
+    "Lat Machine"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش (دستگاه لت)",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 44,
+   "name_fa": "زیربغل سیم‌کش از پشت گردن",
+   "name_en": "Behind-the-Neck Pulldown",
+   "other_names": [
+    "Behind Neck Lat Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش (دستگاه لت)",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 45,
+   "name_fa": "زیربغل سیم‌کش دست جمع (دسته مثلثی)",
+   "name_en": "Close-Grip (V-Bar) Pulldown",
+   "other_names": [
+    "V-Bar Pulldown",
+    "Close Neutral-Grip Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش + دسته V",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 46,
+   "name_fa": "زیربغل سیم‌کش دست موازی (دستهٔ پهن)",
+   "name_en": "Wide Neutral-Grip Pulldown",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش + دستهٔ موازی پهن",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 47,
+   "name_fa": "زیربغل سیم‌کش تک دست",
+   "name_en": "Single-Arm Cable Pulldown",
+   "other_names": [
+    "Single-Arm Lat Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 48,
+   "name_fa": "لت دستگاه",
+   "name_en": "Machine Lat Pulldown",
+   "other_names": [
+    "Pulldown",
+    "Vertical Traction (Technogym)"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 49,
+   "name_fa": "لت هامر (همر)",
+   "name_en": "Plate-Loaded Lat Pulldown",
+   "other_names": [
+    "Iso-Lateral Front Lat Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 50,
+   "name_fa": "زیربغل هامر از بالا",
+   "name_en": "Machine High Row",
+   "other_names": [
+    "High Row",
+    "Iso-Lateral High Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "B01",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "teres",
+    "rhomboids",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 51,
+   "name_fa": "بارفیکس دست برعکس (دست جمع)",
+   "name_en": "Chin-up",
+   "other_names": [
+    "Underhand Pull-up"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "میله بارفیکس (± وزنه)",
+   "image": "B02",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "teres",
+    "rhomboids"
+   ]
+  },
+  {
+   "id": 52,
+   "name_fa": "زیربغل سیم‌کش دست برعکس",
+   "name_en": "Reverse-Grip Lat Pulldown",
+   "other_names": [
+    "Underhand Lat Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش",
+   "image": "B02",
+   "primary": [
+    "lats",
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "teres",
+    "rhomboids"
+   ]
+  },
+  {
+   "id": 53,
+   "name_fa": "قایقی سیم‌کش / زیربغل قایقی (دسته مثلثی)",
+   "name_en": "Seated Cable Row",
+   "other_names": [
+    "Seated Row",
+    "Low Pulley Row",
+    "Low Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش افقی (قایقی)",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 54,
+   "name_fa": "قایقی تک دست سیم‌کش",
+   "name_en": "Single-Arm Cable Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 55,
+   "name_fa": "زیربغل دستگاه / روئینگ دستگاه (سینه روی پد)",
+   "name_en": "Machine Seated Row",
+   "other_names": [
+    "Seated Row",
+    "Row",
+    "Low Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 56,
+   "name_fa": "زیربغل هامر از پایین",
+   "name_en": "Plate-Loaded Low Row",
+   "other_names": [
+    "Iso-Lateral Row",
+    "Iso-Lateral Low Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 57,
+   "name_fa": "زیربغل دمبل تک خم",
+   "name_en": "One-Arm Dumbbell Row",
+   "other_names": [
+    "Single-Arm DB Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دمبل + نیمکت",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 58,
+   "name_fa": "زیربغل دمبل روی نیمکت شیب‌دار (سینه روی نیمکت)",
+   "name_en": "Chest-Supported Dumbbell Row",
+   "other_names": [
+    "Incline Bench Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دمبل + نیمکت شیب‌دار",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 59,
+   "name_fa": "زیربغل خوابیده روی میز بلند (سیل رو)",
+   "name_en": "Seal Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر یا دمبل + میز بلند",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 60,
+   "name_fa": "تی‌بار دستگاه (سینه‌تکیه)",
+   "name_en": "Chest-Supported T-Bar Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه تی‌بار",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 61,
+   "name_fa": "زیربغل میدوز (لندماین تک دست)",
+   "name_en": "Meadows Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر + لندماین",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 62,
+   "name_fa": "بارفیکس استرالیایی (زیربغل خوابیده زیر میله)",
+   "name_en": "Inverted Row",
+   "other_names": [
+    "Australian Pull-up",
+    "Bodyweight Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "وزن بدن + میلهٔ اسمیت یا رک",
+   "image": "B03",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 63,
+   "name_fa": "زیربغل هالتر خم",
+   "name_en": "Bent-Over Barbell Row",
+   "other_names": [
+    "Barbell Row",
+    "Bent-Over Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 64,
+   "name_fa": "زیربغل هالتر خم دست برعکس",
+   "name_en": "Underhand Barbell Row",
+   "other_names": [
+    "Reverse-Grip Row",
+    "Yates Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 65,
+   "name_fa": "زیربغل هالتر پندلی (از زمین)",
+   "name_en": "Pendlay Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 66,
+   "name_fa": "زیربغل خم اسمیت",
+   "name_en": "Smith Machine Row",
+   "other_names": [],
+   "group": "پشت و زیربغل",
+   "equipment": "اسمیت",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 67,
+   "name_fa": "زیربغل دمبل جفت خم",
+   "name_en": "Bent-Over Dumbbell Row",
+   "other_names": [
+    "Two-Arm DB Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دمبل",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 68,
+   "name_fa": "تی‌بار (زیربغل تی‌بار)",
+   "name_en": "T-Bar Row",
+   "other_names": [
+    "Landmine Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "هالتر + لندماین یا دستگاه تی‌بار",
+   "image": "B04",
+   "primary": [
+    "lats",
+    "rhomboids",
+    "mid_traps"
+   ],
+   "secondary": [
+    "biceps",
+    "rear_delt",
+    "erectors"
+   ]
+  },
+  {
+   "id": 69,
+   "name_fa": "قایقی دست باز (میله بلند)",
+   "name_en": "Wide-Grip Seated Cable Row",
+   "other_names": [
+    "Wide-Grip Cable Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش افقی + میله",
+   "image": "B05",
+   "primary": [
+    "mid_traps",
+    "rhomboids",
+    "rear_delt"
+   ],
+   "secondary": [
+    "lats",
+    "biceps"
+   ]
+  },
+  {
+   "id": 70,
+   "name_fa": "قایقی دستگاه آرنج باز (دستگاه آپر بک)",
+   "name_en": "Machine Upper Back Row",
+   "other_names": [
+    "Upper Back (Technogym)",
+    "Rear Delt Row"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه",
+   "image": "B05",
+   "primary": [
+    "mid_traps",
+    "rhomboids",
+    "rear_delt"
+   ],
+   "secondary": [
+    "lats",
+    "biceps"
+   ]
+  },
+  {
+   "id": 71,
+   "name_fa": "پلاور سیم‌کش ایستاده (زیربغل سیم‌کش دست صاف)",
+   "name_en": "Straight-Arm Pulldown",
+   "other_names": [
+    "Cable Pullover",
+    "Straight-Arm Lat Pulldown"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "سیم‌کش + میله یا طناب",
+   "image": "B06",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "teres",
+    "triceps_long"
+   ]
+  },
+  {
+   "id": 72,
+   "name_fa": "پلاور دستگاه",
+   "name_en": "Machine Pullover",
+   "other_names": [
+    "Pullover"
+   ],
+   "group": "پشت و زیربغل",
+   "equipment": "دستگاه",
+   "image": "B06",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "teres",
+    "triceps_long"
+   ]
+  },
+  {
+   "id": 73,
+   "name_fa": "سرشانه هالتر از جلو ایستاده (پرس نظامی)",
+   "name_en": "Standing Barbell Overhead Press",
+   "other_names": [
+    "Military Press",
+    "OHP"
+   ],
+   "group": "سرشانه",
+   "equipment": "هالتر",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 74,
+   "name_fa": "سرشانه هالتر از جلو نشسته",
+   "name_en": "Seated Barbell Shoulder Press",
+   "other_names": [
+    "Seated Military Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "هالتر + نیمکت پشتی‌دار",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 75,
+   "name_fa": "سرشانه دمبل نشسته",
+   "name_en": "Seated Dumbbell Shoulder Press",
+   "other_names": [
+    "Dumbbell Shoulder Press",
+    "DB Overhead Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل + نیمکت پشتی‌دار",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 76,
+   "name_fa": "سرشانه دمبل ایستاده",
+   "name_en": "Standing Dumbbell Shoulder Press",
+   "other_names": [
+    "Standing DB Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 77,
+   "name_fa": "سرشانه دستگاه",
+   "name_en": "Machine Shoulder Press",
+   "other_names": [
+    "Shoulder Press",
+    "Overhead Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 78,
+   "name_fa": "سرشانه هامر (همر)",
+   "name_en": "Plate-Loaded Shoulder Press",
+   "other_names": [
+    "Iso-Lateral Shoulder Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "دستگاه صفحه‌خور (هامر)",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 79,
+   "name_fa": "سرشانه دستگاه چندکاره",
+   "name_en": "Multi-Press Machine (Shoulder)",
+   "other_names": [
+    "Multi Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "دستگاه چندکاره",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 80,
+   "name_fa": "سرشانه اسمیت",
+   "name_en": "Smith Machine Shoulder Press",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "اسمیت + نیمکت",
+   "image": "S01",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "side_delt",
+    "triceps",
+    "upper_traps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 81,
+   "name_fa": "سرشانه آرنولدی (پرس آرنولد)",
+   "name_en": "Arnold Press",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S02",
+   "primary": [
+    "front_delt",
+    "side_delt"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 82,
+   "name_fa": "سرشانه هالتر از پشت گردن",
+   "name_en": "Behind-the-Neck Press",
+   "other_names": [
+    "Behind Neck Shoulder Press"
+   ],
+   "group": "سرشانه",
+   "equipment": "هالتر",
+   "image": "S02",
+   "primary": [
+    "front_delt",
+    "side_delt"
+   ],
+   "secondary": [
+    "triceps",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 83,
+   "name_fa": "پرس لندماین (دو دست)",
+   "name_en": "Landmine Press",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "هالتر + لندماین",
+   "image": "S03",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "triceps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 84,
+   "name_fa": "پرس لندماین تک دست",
+   "name_en": "Single-Arm Landmine Press",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "هالتر + لندماین",
+   "image": "S03",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "triceps",
+    "serratus"
+   ]
+  },
+  {
+   "id": 85,
+   "name_fa": "نشر از جانب دمبل",
+   "name_en": "Dumbbell Lateral Raise",
+   "other_names": [
+    "Side Raise",
+    "Side Lateral Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S04",
+   "primary": [
+    "side_delt"
+   ],
+   "secondary": [
+    "supraspinatus",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 86,
+   "name_fa": "نشر از جانب دمبل نشسته",
+   "name_en": "Seated Dumbbell Lateral Raise",
+   "other_names": [
+    "Seated Lateral Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل + نیمکت",
+   "image": "S04",
+   "primary": [
+    "side_delt"
+   ],
+   "secondary": [
+    "supraspinatus",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 87,
+   "name_fa": "نشر از جانب مایل (تک دست)",
+   "name_en": "Lean-Away Lateral Raise",
+   "other_names": [
+    "Leaning Lateral Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S04",
+   "primary": [
+    "side_delt"
+   ],
+   "secondary": [
+    "supraspinatus",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 88,
+   "name_fa": "نشر از جانب سیم‌کش",
+   "name_en": "Cable Lateral Raise",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش",
+   "image": "S04",
+   "primary": [
+    "side_delt"
+   ],
+   "secondary": [
+    "supraspinatus",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 89,
+   "name_fa": "نشر از جانب دستگاه",
+   "name_en": "Machine Lateral Raise",
+   "other_names": [
+    "Lateral Raise",
+    "Delts Machine"
+   ],
+   "group": "سرشانه",
+   "equipment": "دستگاه",
+   "image": "S04",
+   "primary": [
+    "side_delt"
+   ],
+   "secondary": [
+    "supraspinatus",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 90,
+   "name_fa": "نشر از جلو دمبل",
+   "name_en": "Dumbbell Front Raise",
+   "other_names": [
+    "Front Delt Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S05",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 91,
+   "name_fa": "نشر از جلو هالتر",
+   "name_en": "Barbell Front Raise",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "هالتر",
+   "image": "S05",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 92,
+   "name_fa": "نشر از جلو با صفحه",
+   "name_en": "Plate Front Raise",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "صفحه وزنه",
+   "image": "S05",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 93,
+   "name_fa": "نشر از جلو سیم‌کش",
+   "name_en": "Cable Front Raise",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش",
+   "image": "S05",
+   "primary": [
+    "front_delt"
+   ],
+   "secondary": [
+    "upper_chest",
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 94,
+   "name_fa": "نشر خم دمبل",
+   "name_en": "Bent-Over Dumbbell Reverse Fly",
+   "other_names": [
+    "Rear Delt Raise",
+    "Bent-Over Lateral Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S06",
+   "primary": [
+    "rear_delt"
+   ],
+   "secondary": [
+    "rhomboids",
+    "mid_traps"
+   ]
+  },
+  {
+   "id": 95,
+   "name_fa": "نشر خم روی نیمکت شیب‌دار",
+   "name_en": "Incline Bench Rear Delt Fly",
+   "other_names": [
+    "Chest-Supported Rear Delt Fly"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل + نیمکت شیب‌دار",
+   "image": "S06",
+   "primary": [
+    "rear_delt"
+   ],
+   "secondary": [
+    "rhomboids",
+    "mid_traps"
+   ]
+  },
+  {
+   "id": 96,
+   "name_fa": "نشر خم دستگاه (پک دک برعکس)",
+   "name_en": "Reverse Pec Deck",
+   "other_names": [
+    "Rear Delt Fly",
+    "Reverse Fly",
+    "Pectoral Fly / Rear Deltoid"
+   ],
+   "group": "سرشانه",
+   "equipment": "دستگاه پک دک",
+   "image": "S06",
+   "primary": [
+    "rear_delt"
+   ],
+   "secondary": [
+    "rhomboids",
+    "mid_traps"
+   ]
+  },
+  {
+   "id": 97,
+   "name_fa": "نشر خم سیم‌کش (کراس برعکس)",
+   "name_en": "Cable Reverse Fly",
+   "other_names": [
+    "Cable Rear Delt Fly"
+   ],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "S06",
+   "primary": [
+    "rear_delt"
+   ],
+   "secondary": [
+    "rhomboids",
+    "mid_traps"
+   ]
+  },
+  {
+   "id": 98,
+   "name_fa": "فیس پول",
+   "name_en": "Face Pull",
+   "other_names": [
+    "Rope Face Pull"
+   ],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش + طناب",
+   "image": "S07",
+   "primary": [
+    "rear_delt"
+   ],
+   "secondary": [
+    "mid_traps",
+    "rhomboids",
+    "rotator"
+   ]
+  },
+  {
+   "id": 99,
+   "name_fa": "چرخش خارجی شانه سیم‌کش",
+   "name_en": "Cable External Rotation",
+   "other_names": [
+    "External Rotation"
+   ],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش",
+   "image": "S08",
+   "primary": [
+    "infraspinatus"
+   ],
+   "secondary": [
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 100,
+   "name_fa": "چرخش خارجی شانه دمبل (خوابیده به پهلو)",
+   "name_en": "Side-Lying Dumbbell External Rotation",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S08",
+   "primary": [
+    "infraspinatus"
+   ],
+   "secondary": [
+    "rear_delt"
+   ]
+  },
+  {
+   "id": 101,
+   "name_fa": "چرخش داخلی شانه سیم‌کش",
+   "name_en": "Cable Internal Rotation",
+   "other_names": [
+    "Internal Rotation"
+   ],
+   "group": "سرشانه",
+   "equipment": "سیم‌کش",
+   "image": "S09",
+   "primary": [
+    "subscap"
+   ],
+   "secondary": [
+    "chest",
+    "lats",
+    "teres"
+   ]
+  },
+  {
+   "id": 102,
+   "name_fa": "نشر Y روی نیمکت شیب‌دار",
+   "name_en": "Incline Dumbbell Y-Raise",
+   "other_names": [
+    "Y-Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل + نیمکت شیب‌دار",
+   "image": "S10",
+   "primary": [
+    "lower_traps"
+   ],
+   "secondary": [
+    "side_delt",
+    "rear_delt",
+    "supraspinatus"
+   ]
+  },
+  {
+   "id": 103,
+   "name_fa": "نشر در صفحهٔ کتف (اسکپشن)",
+   "name_en": "Dumbbell Scaption (Full-Can Raise)",
+   "other_names": [
+    "Scaption",
+    "Full-Can Raise"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل سبک",
+   "image": "S11",
+   "primary": [
+    "supraspinatus"
+   ],
+   "secondary": [
+    "side_delt",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 104,
+   "name_fa": "کول هالتر از جلو",
+   "name_en": "Barbell Upright Row",
+   "other_names": [
+    "Upright Row"
+   ],
+   "group": "کول (ذوزنقه)",
+   "equipment": "هالتر",
+   "image": "T01",
+   "primary": [
+    "upper_traps",
+    "side_delt"
+   ],
+   "secondary": [
+    "front_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 105,
+   "name_fa": "کول هالتر EZ از جلو",
+   "name_en": "EZ-Bar Upright Row",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "هالتر EZ",
+   "image": "T01",
+   "primary": [
+    "upper_traps",
+    "side_delt"
+   ],
+   "secondary": [
+    "front_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 106,
+   "name_fa": "کول دمبل از جلو",
+   "name_en": "Dumbbell Upright Row",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "دمبل",
+   "image": "T01",
+   "primary": [
+    "upper_traps",
+    "side_delt"
+   ],
+   "secondary": [
+    "front_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 107,
+   "name_fa": "کول سیم‌کش",
+   "name_en": "Cable Upright Row",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "سیم‌کش",
+   "image": "T01",
+   "primary": [
+    "upper_traps",
+    "side_delt"
+   ],
+   "secondary": [
+    "front_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 108,
+   "name_fa": "کول اسمیت",
+   "name_en": "Smith Machine Upright Row",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "اسمیت",
+   "image": "T01",
+   "primary": [
+    "upper_traps",
+    "side_delt"
+   ],
+   "secondary": [
+    "front_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 109,
+   "name_fa": "شراگ هالتر",
+   "name_en": "Barbell Shrug",
+   "other_names": [
+    "Shrug"
+   ],
+   "group": "کول (ذوزنقه)",
+   "equipment": "هالتر",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 110,
+   "name_fa": "شراگ دمبل",
+   "name_en": "Dumbbell Shrug",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "دمبل",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 111,
+   "name_fa": "شراگ اسمیت",
+   "name_en": "Smith Machine Shrug",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "اسمیت",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 112,
+   "name_fa": "شراگ دستگاه / شراگ هامر",
+   "name_en": "Machine Shrug",
+   "other_names": [
+    "Shrug Machine"
+   ],
+   "group": "کول (ذوزنقه)",
+   "equipment": "دستگاه",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 113,
+   "name_fa": "شراگ سیم‌کش",
+   "name_en": "Cable Shrug",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "سیم‌کش",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 114,
+   "name_fa": "شراگ ترپ‌بار",
+   "name_en": "Trap Bar Shrug",
+   "other_names": [],
+   "group": "کول (ذوزنقه)",
+   "equipment": "ترپ‌بار",
+   "image": "T02",
+   "primary": [
+    "upper_traps"
+   ],
+   "secondary": [
+    "levator",
+    "grip"
+   ]
+  },
+  {
+   "id": 115,
+   "name_fa": "گردن جلو (دستگاه یا صفحه وزنه)",
+   "name_en": "Neck Flexion",
+   "other_names": [
+    "4-Way Neck",
+    "Neck Machine"
+   ],
+   "group": "گردن",
+   "equipment": "دستگاه گردن یا صفحه وزنه",
+   "image": "N01",
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 116,
+   "name_fa": "گردن پشت (دستگاه یا هارنس)",
+   "name_en": "Neck Extension",
+   "other_names": [
+    "4-Way Neck",
+    "Neck Harness"
+   ],
+   "group": "گردن",
+   "equipment": "دستگاه گردن یا هارنس",
+   "image": "N01",
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 117,
+   "name_fa": "گردن جانب (دستگاه)",
+   "name_en": "Lateral Neck Flexion",
+   "other_names": [
+    "4-Way Neck"
+   ],
+   "group": "گردن",
+   "equipment": "دستگاه گردن",
+   "image": "N01",
+   "primary": [
+    "neck"
+   ],
+   "secondary": [
+    "upper_traps"
+   ]
+  },
+  {
+   "id": 118,
+   "name_fa": "جلو بازو هالتر",
+   "name_en": "Barbell Curl",
+   "other_names": [
+    "Standing Barbell Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "هالتر صاف",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 119,
+   "name_fa": "جلو بازو هالتر EZ (هالتر خم / زیگزاگ)",
+   "name_en": "EZ-Bar Curl",
+   "other_names": [
+    "EZ Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "هالتر EZ",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 120,
+   "name_fa": "جلو بازو دمبل جفت",
+   "name_en": "Dumbbell Curl",
+   "other_names": [
+    "Seated DB Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 121,
+   "name_fa": "جلو بازو دمبل یک در میان",
+   "name_en": "Alternating Dumbbell Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 122,
+   "name_fa": "جلو بازو دمبل چرخشی",
+   "name_en": "Supinating Dumbbell Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 123,
+   "name_fa": "جلو بازو دمبل روی نیمکت شیب‌دار",
+   "name_en": "Incline Dumbbell Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل + نیمکت شیب‌دار",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 124,
+   "name_fa": "جلو بازو لاری هالتر",
+   "name_en": "EZ-Bar Preacher Curl",
+   "other_names": [
+    "Scott Curl",
+    "Larry Scott Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "میز لاری + هالتر EZ",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 125,
+   "name_fa": "جلو بازو لاری دمبل",
+   "name_en": "Dumbbell Preacher Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "میز لاری + دمبل",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 126,
+   "name_fa": "جلو بازو دستگاه (لاری دستگاه)",
+   "name_en": "Machine Biceps Curl",
+   "other_names": [
+    "Biceps Curl",
+    "Arm Curl",
+    "Preacher Curl",
+    "Seated Arm Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "دستگاه",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 127,
+   "name_fa": "جلو بازو تمرکزی (تک دمبل نشسته)",
+   "name_en": "Concentration Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل + نیمکت",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 128,
+   "name_fa": "جلو بازو عنکبوتی (سینه روی نیمکت شیب‌دار)",
+   "name_en": "Spider Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "نیمکت شیب‌دار + دمبل یا هالتر EZ",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 129,
+   "name_fa": "جلو بازو سیم‌کش از پایین",
+   "name_en": "Cable Curl",
+   "other_names": [
+    "Standing Cable Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "سیم‌کش + میله",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 130,
+   "name_fa": "جلو بازو سیم‌کش از پشت بدن (بیزین)",
+   "name_en": "Bayesian Cable Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "سیم‌کش",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 131,
+   "name_fa": "جلو بازو سیم‌کش از بالا (فیگوری)",
+   "name_en": "High Cable Curl",
+   "other_names": [
+    "Overhead Cable Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "سیم‌کش دوطرفه",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 132,
+   "name_fa": "جلو بازو درگ (هالتر چسبیده به بدن)",
+   "name_en": "Barbell Drag Curl",
+   "other_names": [
+    "Drag Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "هالتر",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 133,
+   "name_fa": "جلو بازو ۲۱",
+   "name_en": "21s Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "هالتر یا هالتر EZ",
+   "image": "BI01",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "brachialis",
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 134,
+   "name_fa": "جلو بازو چکشی دمبل",
+   "name_en": "Hammer Curl",
+   "other_names": [
+    "Neutral-Grip Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI02",
+   "primary": [
+    "brachialis",
+    "brachiorad"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  {
+   "id": 135,
+   "name_fa": "جلو بازو چکشی ضربدری",
+   "name_en": "Cross-Body Hammer Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI02",
+   "primary": [
+    "brachialis",
+    "brachiorad"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  {
+   "id": 136,
+   "name_fa": "جلو بازو چکشی طناب",
+   "name_en": "Rope Hammer Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "سیم‌کش + طناب",
+   "image": "BI02",
+   "primary": [
+    "brachialis",
+    "brachiorad"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  {
+   "id": 137,
+   "name_fa": "جلو بازو چکشی لاری",
+   "name_en": "Preacher Hammer Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "میز لاری + دمبل",
+   "image": "BI02",
+   "primary": [
+    "brachialis",
+    "brachiorad"
+   ],
+   "secondary": [
+    "biceps"
+   ]
+  },
+  {
+   "id": 138,
+   "name_fa": "جلو بازو برعکس هالتر (دست از رو)",
+   "name_en": "Barbell Reverse Curl",
+   "other_names": [
+    "Reverse-Grip Curl"
+   ],
+   "group": "جلو بازو",
+   "equipment": "هالتر",
+   "image": "BI03",
+   "primary": [
+    "brachiorad",
+    "brachialis"
+   ],
+   "secondary": [
+    "biceps",
+    "wrist_ext"
+   ]
+  },
+  {
+   "id": 139,
+   "name_fa": "جلو بازو برعکس هالتر EZ",
+   "name_en": "EZ-Bar Reverse Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "هالتر EZ",
+   "image": "BI03",
+   "primary": [
+    "brachiorad",
+    "brachialis"
+   ],
+   "secondary": [
+    "biceps",
+    "wrist_ext"
+   ]
+  },
+  {
+   "id": 140,
+   "name_fa": "جلو بازو زاتمن",
+   "name_en": "Zottman Curl",
+   "other_names": [],
+   "group": "جلو بازو",
+   "equipment": "دمبل",
+   "image": "BI03",
+   "primary": [
+    "brachiorad",
+    "brachialis"
+   ],
+   "secondary": [
+    "biceps",
+    "wrist_ext"
+   ]
+  },
+  {
+   "id": 141,
+   "name_fa": "پشت بازو سیم‌کش میله صاف",
+   "name_en": "Straight-Bar Triceps Pushdown",
+   "other_names": [
+    "Triceps Pushdown",
+    "Triceps Pressdown"
+   ],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش + میله",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 142,
+   "name_fa": "پشت بازو سیم‌کش طناب",
+   "name_en": "Rope Triceps Pushdown",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش + طناب",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 143,
+   "name_fa": "پشت بازو سیم‌کش دستهٔ V",
+   "name_en": "V-Bar Triceps Pushdown",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش + دسته V",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 144,
+   "name_fa": "پشت بازو سیم‌کش دست برعکس",
+   "name_en": "Reverse-Grip Triceps Pushdown",
+   "other_names": [
+    "Underhand Pushdown"
+   ],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش + میله",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 145,
+   "name_fa": "پشت بازو سیم‌کش تک دست",
+   "name_en": "Single-Arm Cable Pushdown",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 146,
+   "name_fa": "پشت بازو هالتر خوابیده (اسکال کراشر)",
+   "name_en": "EZ-Bar Skull Crusher",
+   "other_names": [
+    "Lying Triceps Extension",
+    "Lying French Press"
+   ],
+   "group": "پشت بازو",
+   "equipment": "هالتر EZ + نیمکت",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 147,
+   "name_fa": "پشت بازو دمبل خوابیده",
+   "name_en": "Dumbbell Lying Triceps Extension",
+   "other_names": [
+    "Dumbbell Skull Crusher"
+   ],
+   "group": "پشت بازو",
+   "equipment": "دمبل + نیمکت",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 148,
+   "name_fa": "پشت بازو دمبل از پشت سر (جفت دست)",
+   "name_en": "Overhead Dumbbell Triceps Extension",
+   "other_names": [
+    "Seated DB Triceps Extension",
+    "French Press"
+   ],
+   "group": "پشت بازو",
+   "equipment": "دمبل",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 149,
+   "name_fa": "پشت بازو تک دمبل از پشت سر (تک دست)",
+   "name_en": "Single-Arm Overhead Extension",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "دمبل",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 150,
+   "name_fa": "پشت بازو هالتر از پشت سر نشسته (فرانسوی)",
+   "name_en": "Seated EZ-Bar Overhead Extension",
+   "other_names": [
+    "French Press"
+   ],
+   "group": "پشت بازو",
+   "equipment": "هالتر EZ + نیمکت پشتی‌دار",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 151,
+   "name_fa": "پشت بازو سیم‌کش از پشت سر",
+   "name_en": "Overhead Cable Triceps Extension",
+   "other_names": [
+    "Overhead Rope Extension"
+   ],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش + طناب",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 152,
+   "name_fa": "پشت بازو دمبل خم (کیک‌بک)",
+   "name_en": "Dumbbell Triceps Kickback",
+   "other_names": [
+    "Triceps Kickback"
+   ],
+   "group": "پشت بازو",
+   "equipment": "دمبل",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 153,
+   "name_fa": "پشت بازو کیک‌بک سیم‌کش",
+   "name_en": "Cable Triceps Kickback",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "سیم‌کش",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 154,
+   "name_fa": "پشت بازو تیت (دمبل)",
+   "name_en": "Tate Press",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "دمبل + نیمکت",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 155,
+   "name_fa": "پشت بازو دستگاه (اکستنشن)",
+   "name_en": "Triceps Extension Machine",
+   "other_names": [
+    "Triceps Extension",
+    "Arm Extension"
+   ],
+   "group": "پشت بازو",
+   "equipment": "دستگاه",
+   "image": "TR01",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 156,
+   "name_fa": "پرس سینه دست جمع",
+   "name_en": "Close-Grip Bench Press",
+   "other_names": [
+    "CGBP"
+   ],
+   "group": "پشت بازو",
+   "equipment": "هالتر + نیمکت صاف",
+   "image": "TR02",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 157,
+   "name_fa": "جی‌ام پرس",
+   "name_en": "JM Press",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "هالتر + نیمکت صاف",
+   "image": "TR02",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 158,
+   "name_fa": "شنا دست جمع (الماسی)",
+   "name_en": "Diamond Push-up",
+   "other_names": [
+    "Close-Grip Push-up"
+   ],
+   "group": "پشت بازو",
+   "equipment": "وزن بدن",
+   "image": "TR02",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 159,
+   "name_fa": "دیپ پارالل (بدن صاف)",
+   "name_en": "Triceps Dip",
+   "other_names": [
+    "Parallel Bar Dip"
+   ],
+   "group": "پشت بازو",
+   "equipment": "پارالل",
+   "image": "TR03",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "lower_chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 160,
+   "name_fa": "دیپ پشت بازو وزنه‌دار",
+   "name_en": "Weighted Triceps Dip",
+   "other_names": [
+    "Weighted Dip"
+   ],
+   "group": "پشت بازو",
+   "equipment": "پارالل + کمربند وزنه",
+   "image": "TR03",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "lower_chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 161,
+   "name_fa": "پشت بازو روی نیمکت (دیپ نیمکت)",
+   "name_en": "Bench Dip",
+   "other_names": [],
+   "group": "پشت بازو",
+   "equipment": "نیمکت / وزن بدن",
+   "image": "TR03",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "lower_chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 162,
+   "name_fa": "دیپ دستگاه نشسته (پرس پشت بازو دستگاه)",
+   "name_en": "Seated Dip Machine",
+   "other_names": [
+    "Triceps Press",
+    "Seated Dip",
+    "Dip Press"
+   ],
+   "group": "پشت بازو",
+   "equipment": "دستگاه",
+   "image": "TR03",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "lower_chest",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 163,
+   "name_fa": "ساعد هالتر / مچ هالتر (کف دست بالا)",
+   "name_en": "Barbell Wrist Curl",
+   "other_names": [
+    "Wrist Curl"
+   ],
+   "group": "ساعد",
+   "equipment": "هالتر + نیمکت",
+   "image": "F01",
+   "primary": [
+    "wrist_flex"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 164,
+   "name_fa": "مچ دمبل (کف دست بالا)",
+   "name_en": "Dumbbell Wrist Curl",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل + نیمکت",
+   "image": "F01",
+   "primary": [
+    "wrist_flex"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 165,
+   "name_fa": "مچ هالتر از پشت بدن",
+   "name_en": "Behind-the-Back Wrist Curl",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "هالتر",
+   "image": "F01",
+   "primary": [
+    "wrist_flex"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 166,
+   "name_fa": "مچ سیم‌کش",
+   "name_en": "Cable Wrist Curl",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "سیم‌کش",
+   "image": "F01",
+   "primary": [
+    "wrist_flex"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 167,
+   "name_fa": "ساعد برعکس / مچ برعکس هالتر (کف دست پایین)",
+   "name_en": "Barbell Reverse Wrist Curl",
+   "other_names": [
+    "Reverse Wrist Curl"
+   ],
+   "group": "ساعد",
+   "equipment": "هالتر + نیمکت",
+   "image": "F02",
+   "primary": [
+    "wrist_ext"
+   ],
+   "secondary": [
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 168,
+   "name_fa": "مچ برعکس دمبل",
+   "name_en": "Dumbbell Reverse Wrist Curl",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل + نیمکت",
+   "image": "F02",
+   "primary": [
+    "wrist_ext"
+   ],
+   "secondary": [
+    "brachiorad"
+   ]
+  },
+  {
+   "id": 169,
+   "name_fa": "رول مچ (چوب و طناب وزنه‌دار)",
+   "name_en": "Wrist Roller",
+   "other_names": [
+    "Forearm Roller"
+   ],
+   "group": "ساعد",
+   "equipment": "رولر مچ + صفحه وزنه",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 170,
+   "name_fa": "نگه داشتن صفحه وزنه با انگشتان",
+   "name_en": "Plate Pinch Hold",
+   "other_names": [
+    "Plate Pinch"
+   ],
+   "group": "ساعد",
+   "equipment": "صفحه وزنه",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 171,
+   "name_fa": "آویزان ماندن از بارفیکس",
+   "name_en": "Dead Hang",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "میله بارفیکس",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 172,
+   "name_fa": "پنجه‌زن (گریپر)",
+   "name_en": "Hand Gripper",
+   "other_names": [
+    "Gripper Close"
+   ],
+   "group": "ساعد",
+   "equipment": "گریپر",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 173,
+   "name_fa": "چرخش ساعد به داخل با دمبل",
+   "name_en": "Dumbbell Pronation",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 174,
+   "name_fa": "چرخش ساعد به خارج با دمبل",
+   "name_en": "Dumbbell Supination",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 175,
+   "name_fa": "انحراف مچ به سمت شست با دمبل",
+   "name_en": "Dumbbell Radial Deviation",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 176,
+   "name_fa": "انحراف مچ به سمت انگشت کوچک با دمبل",
+   "name_en": "Dumbbell Ulnar Deviation",
+   "other_names": [],
+   "group": "ساعد",
+   "equipment": "دمبل",
+   "image": "F03",
+   "primary": [
+    "forearm_all"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 177,
+   "name_fa": "راه رفتن کشاورز (فارمر واک)",
+   "name_en": "Farmer's Walk",
+   "other_names": [
+    "Farmer's Carry"
+   ],
+   "group": "ساعد",
+   "equipment": "دمبل، کتل‌بل یا دستهٔ فارمر",
+   "image": "F04",
+   "primary": [
+    "grip",
+    "upper_traps"
+   ],
+   "secondary": [
+    "abs",
+    "obliques"
+   ]
+  },
+  {
+   "id": 178,
+   "name_fa": "حمل تک‌دست (فارمر واک تک‌دست)",
+   "name_en": "Suitcase Carry",
+   "other_names": [
+    "Single-Arm Farmer's Carry"
+   ],
+   "group": "ساعد",
+   "equipment": "دمبل یا کتل‌بل",
+   "image": "F05",
+   "primary": [
+    "grip",
+    "obliques",
+    "ql"
+   ],
+   "secondary": [
+    "upper_traps",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 179,
+   "name_fa": "اسکوات هالتر از پشت (اسکات)",
+   "name_en": "Barbell Back Squat",
+   "other_names": [
+    "Back Squat",
+    "High-Bar / Low-Bar Squat"
+   ],
+   "group": "جلو ران",
+   "equipment": "هالتر + رک اسکوات",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 180,
+   "name_fa": "اسکوات هالتر از جلو",
+   "name_en": "Front Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر + رک اسکوات",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 181,
+   "name_fa": "اسکوات روی جعبه",
+   "name_en": "Box Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر + جعبه",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 182,
+   "name_fa": "اسکوات با مکث",
+   "name_en": "Pause Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر + رک اسکوات",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 183,
+   "name_fa": "اسکوات زرچر (هالتر روی گودی آرنج)",
+   "name_en": "Zercher Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 184,
+   "name_fa": "اسکوات سیفتی‌بار",
+   "name_en": "Safety Bar Squat",
+   "other_names": [
+    "SSB Squat"
+   ],
+   "group": "جلو ران",
+   "equipment": "هالتر ایمنی (سیفتی‌بار)",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 185,
+   "name_fa": "اسکوات لندماین",
+   "name_en": "Landmine Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر + لندماین",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 186,
+   "name_fa": "اسکوات گابلت (دمبل جلوی سینه)",
+   "name_en": "Goblet Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دمبل یا کتل‌بل",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 187,
+   "name_fa": "اسکوات دمبل (دمبل کنار بدن)",
+   "name_en": "Dumbbell Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دمبل",
+   "image": "Q01",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "erectors",
+    "abs"
+   ]
+  },
+  {
+   "id": 188,
+   "name_fa": "اسکوات اسمیت",
+   "name_en": "Smith Machine Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "اسمیت",
+   "image": "Q03",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors"
+   ]
+  },
+  {
+   "id": 189,
+   "name_fa": "اسکوات کمربندی",
+   "name_en": "Belt Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه بلت اسکوات",
+   "image": "Q03",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors"
+   ]
+  },
+  {
+   "id": 190,
+   "name_fa": "هاک اسکوات / هاگ پا (دستگاه هاک)",
+   "name_en": "Hack Squat",
+   "other_names": [
+    "Hack Squat Machine",
+    "Linear Hack Press"
+   ],
+   "group": "جلو ران",
+   "equipment": "دستگاه هاک",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 191,
+   "name_fa": "اسکوات پاندولی",
+   "name_en": "Pendulum Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه پاندول",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 192,
+   "name_fa": "دستگاه وی‌اسکوات (اسکوات اهرمی)",
+   "name_en": "V-Squat (Leverage Squat)",
+   "other_names": [
+    "V-Squat",
+    "Leverage Squat"
+   ],
+   "group": "جلو ران",
+   "equipment": "دستگاه",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 193,
+   "name_fa": "پرس پا ۴۵ درجه",
+   "name_en": "45-Degree Leg Press",
+   "other_names": [
+    "Leg Press",
+    "Linear Leg Press",
+    "Iso-Lateral Leg Press"
+   ],
+   "group": "جلو ران",
+   "equipment": "دستگاه پرس پا",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 194,
+   "name_fa": "پرس پا نشسته (افقی)",
+   "name_en": "Seated / Horizontal Leg Press",
+   "other_names": [
+    "Seated Leg Press",
+    "Horizontal Leg Press"
+   ],
+   "group": "جلو ران",
+   "equipment": "دستگاه وزنه‌دار",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 195,
+   "name_fa": "پرس پا عمودی",
+   "name_en": "Vertical Leg Press",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 196,
+   "name_fa": "پرس پا تک پا",
+   "name_en": "Single-Leg Press",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه پرس پا",
+   "image": "Q02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ]
+  },
+  {
+   "id": 197,
+   "name_fa": "جلو پا دستگاه (جلو ران)",
+   "name_en": "Leg Extension",
+   "other_names": [
+    "Leg Extension",
+    "Knee Extension"
+   ],
+   "group": "جلو ران",
+   "equipment": "دستگاه",
+   "image": "Q04",
+   "primary": [
+    "quads"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 198,
+   "name_fa": "جلو پا دستگاه تک پا",
+   "name_en": "Single-Leg Extension",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه",
+   "image": "Q04",
+   "primary": [
+    "quads"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 199,
+   "name_fa": "سیسی اسکوات",
+   "name_en": "Sissy Squat",
+   "other_names": [
+    "Sissy Squat Bench"
+   ],
+   "group": "جلو ران",
+   "equipment": "وزن بدن، صفحه وزنه یا پایهٔ سیسی",
+   "image": "Q04",
+   "primary": [
+    "quads"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 200,
+   "name_fa": "اسکوات دیواری",
+   "name_en": "Wall Sit",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "وزن بدن (± صفحه وزنه)",
+   "image": "Q04",
+   "primary": [
+    "quads"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 201,
+   "name_fa": "لانج جلو دمبل",
+   "name_en": "Dumbbell Forward Lunge",
+   "other_names": [
+    "Forward Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 202,
+   "name_fa": "لانج عقب دمبل",
+   "name_en": "Dumbbell Reverse Lunge",
+   "other_names": [
+    "Reverse Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 203,
+   "name_fa": "لانج راه رفتنی دمبل",
+   "name_en": "Dumbbell Walking Lunge",
+   "other_names": [
+    "Walking Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 204,
+   "name_fa": "لانج هالتر",
+   "name_en": "Barbell Lunge",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "هالتر",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 205,
+   "name_fa": "لانج اسمیت",
+   "name_en": "Smith Machine Lunge",
+   "other_names": [
+    "Smith Reverse Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "اسمیت",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 206,
+   "name_fa": "اسپلیت اسکوات دمبل (لانج ثابت)",
+   "name_en": "Dumbbell Split Squat",
+   "other_names": [
+    "Static Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 207,
+   "name_fa": "اسکوات بلغاری دمبل (پای عقب روی نیمکت)",
+   "name_en": "Bulgarian Split Squat",
+   "other_names": [
+    "Rear-Foot-Elevated Split Squat"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل + نیمکت",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 208,
+   "name_fa": "اسکوات بلغاری اسمیت",
+   "name_en": "Smith Bulgarian Split Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "اسمیت + نیمکت",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 209,
+   "name_fa": "استپ‌آپ دمبل (بالا رفتن از جعبه)",
+   "name_en": "Dumbbell Step-Up",
+   "other_names": [
+    "Box Step-Up"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل + جعبه یا نیمکت",
+   "image": "Q05",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "adductors",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 210,
+   "name_fa": "هاک اسکوات برعکس (رو به دستگاه)",
+   "name_en": "Reverse Hack Squat",
+   "other_names": [],
+   "group": "جلو ران",
+   "equipment": "دستگاه هاک",
+   "image": "Q06",
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hams",
+    "adductors"
+   ]
+  },
+  {
+   "id": 211,
+   "name_fa": "لانج جانبی (لانج بغل)",
+   "name_en": "Lateral Lunge",
+   "other_names": [
+    "Side Lunge"
+   ],
+   "group": "جلو ران",
+   "equipment": "دمبل یا کتل‌بل",
+   "image": "Q07",
+   "primary": [
+    "quads",
+    "adductors"
+   ],
+   "secondary": [
+    "glutes",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 212,
+   "name_fa": "پشت پا خوابیده (دستگاه)",
+   "name_en": "Lying Leg Curl",
+   "other_names": [
+    "Prone Leg Curl",
+    "Lying Leg Curl"
+   ],
+   "group": "پشت ران",
+   "equipment": "دستگاه",
+   "image": "H01",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 213,
+   "name_fa": "پشت پا نشسته (دستگاه)",
+   "name_en": "Seated Leg Curl",
+   "other_names": [
+    "Seated Leg Curl",
+    "Leg Curl"
+   ],
+   "group": "پشت ران",
+   "equipment": "دستگاه",
+   "image": "H01",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 214,
+   "name_fa": "پشت پا ایستاده تک پا",
+   "name_en": "Standing Single-Leg Curl",
+   "other_names": [
+    "Standing Leg Curl",
+    "Kneeling Leg Curl"
+   ],
+   "group": "پشت ران",
+   "equipment": "دستگاه",
+   "image": "H01",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 215,
+   "name_fa": "پشت پا سیم‌کش (با مچ‌بند)",
+   "name_en": "Cable Leg Curl",
+   "other_names": [],
+   "group": "پشت ران",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "H01",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 216,
+   "name_fa": "پشت پا نوردیک",
+   "name_en": "Nordic Hamstring Curl",
+   "other_names": [
+    "Nordic Curl"
+   ],
+   "group": "پشت ران",
+   "equipment": "وزن بدن + پد یا پایه",
+   "image": "H01",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 217,
+   "name_fa": "گلوت‌هم ریز (دستگاه GHD)",
+   "name_en": "Glute-Ham Raise (GHR)",
+   "other_names": [
+    "GHD"
+   ],
+   "group": "پشت ران",
+   "equipment": "پایه GHD",
+   "image": "H02",
+   "primary": [
+    "hams"
+   ],
+   "secondary": [
+    "glutes",
+    "gastroc"
+   ]
+  },
+  {
+   "id": 218,
+   "name_fa": "ددلیفت رومانیایی هالتر",
+   "name_en": "Barbell Romanian Deadlift",
+   "other_names": [
+    "RDL"
+   ],
+   "group": "پشت ران",
+   "equipment": "هالتر",
+   "image": "H03",
+   "primary": [
+    "hams",
+    "glutes"
+   ],
+   "secondary": [
+    "erectors",
+    "adductors"
+   ]
+  },
+  {
+   "id": 219,
+   "name_fa": "ددلیفت رومانیایی دمبل",
+   "name_en": "Dumbbell Romanian Deadlift",
+   "other_names": [],
+   "group": "پشت ران",
+   "equipment": "دمبل",
+   "image": "H03",
+   "primary": [
+    "hams",
+    "glutes"
+   ],
+   "secondary": [
+    "erectors",
+    "adductors"
+   ]
+  },
+  {
+   "id": 220,
+   "name_fa": "ددلیفت رومانیایی اسمیت",
+   "name_en": "Smith Romanian Deadlift",
+   "other_names": [],
+   "group": "پشت ران",
+   "equipment": "اسمیت",
+   "image": "H03",
+   "primary": [
+    "hams",
+    "glutes"
+   ],
+   "secondary": [
+    "erectors",
+    "adductors"
+   ]
+  },
+  {
+   "id": 221,
+   "name_fa": "ددلیفت پا صاف",
+   "name_en": "Stiff-Leg Deadlift",
+   "other_names": [
+    "SLDL",
+    "Straight-Leg Deadlift"
+   ],
+   "group": "پشت ران",
+   "equipment": "هالتر یا دمبل",
+   "image": "H03",
+   "primary": [
+    "hams",
+    "glutes"
+   ],
+   "secondary": [
+    "erectors",
+    "adductors"
+   ]
+  },
+  {
+   "id": 222,
+   "name_fa": "ددلیفت رومانیایی تک پا",
+   "name_en": "Single-Leg Romanian Deadlift",
+   "other_names": [
+    "Single-Leg RDL"
+   ],
+   "group": "پشت ران",
+   "equipment": "دمبل یا کتل‌بل",
+   "image": "H04",
+   "primary": [
+    "hams",
+    "glutes"
+   ],
+   "secondary": [
+    "glute_med",
+    "erectors"
+   ]
+  },
+  {
+   "id": 223,
+   "name_fa": "گود مورنینگ (صبح بخیر)",
+   "name_en": "Good Morning",
+   "other_names": [],
+   "group": "پشت ران",
+   "equipment": "هالتر یا اسمیت",
+   "image": "H05",
+   "primary": [
+    "hams",
+    "erectors"
+   ],
+   "secondary": [
+    "glutes"
+   ]
+  },
+  {
+   "id": 224,
+   "name_fa": "هیپ تراست هالتر",
+   "name_en": "Barbell Hip Thrust",
+   "other_names": [
+    "Hip Thrust"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "هالتر + نیمکت",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 225,
+   "name_fa": "هیپ تراست دمبل",
+   "name_en": "Dumbbell Hip Thrust",
+   "other_names": [],
+   "group": "باسن و لگن",
+   "equipment": "دمبل + نیمکت",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 226,
+   "name_fa": "هیپ تراست اسمیت",
+   "name_en": "Smith Machine Hip Thrust",
+   "other_names": [],
+   "group": "باسن و لگن",
+   "equipment": "اسمیت + نیمکت",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 227,
+   "name_fa": "هیپ تراست دستگاه",
+   "name_en": "Hip Thrust Machine",
+   "other_names": [
+    "Glute Drive",
+    "Hip Thrust"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 228,
+   "name_fa": "هیپ تراست تک پا",
+   "name_en": "Single-Leg Hip Thrust",
+   "other_names": [],
+   "group": "باسن و لگن",
+   "equipment": "دمبل یا وزن بدن + نیمکت",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 229,
+   "name_fa": "پل باسن هالتر (روی زمین)",
+   "name_en": "Barbell Glute Bridge",
+   "other_names": [
+    "Glute Bridge"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "هالتر",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 230,
+   "name_fa": "پل باسن (گلوت بریج)",
+   "name_en": "Glute Bridge",
+   "other_names": [],
+   "group": "باسن و لگن",
+   "equipment": "وزن بدن یا دمبل",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 231,
+   "name_fa": "پل باسن دستگاه",
+   "name_en": "Machine Glute Bridge",
+   "other_names": [
+    "Glute Bridge"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 232,
+   "name_fa": "کیک‌بک باسن سیم‌کش (لگد سیم‌کش)",
+   "name_en": "Cable Glute Kickback",
+   "other_names": [
+    "Cable Kickback"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 233,
+   "name_fa": "دستگاه باسن (کیک‌بک دستگاه)",
+   "name_en": "Glute Kickback Machine",
+   "other_names": [
+    "Glute",
+    "Glute Press",
+    "Rear Kick"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 234,
+   "name_fa": "باسن ایستاده دستگاه چندکاره لگن",
+   "name_en": "Multi-Hip Hip Extension",
+   "other_names": [
+    "Multi Hip",
+    "Total Hip"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه چندکاره لگن",
+   "image": "G01",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hams"
+   ]
+  },
+  {
+   "id": 235,
+   "name_fa": "خیاطه خارج پا / خارج ران دستگاه (ابداکتور)",
+   "name_en": "Seated Hip Abduction Machine",
+   "other_names": [
+    "Hip Abduction",
+    "Abductor",
+    "Outer Thigh"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه",
+   "image": "G02",
+   "primary": [
+    "glute_med"
+   ],
+   "secondary": [
+    "tfl"
+   ]
+  },
+  {
+   "id": 236,
+   "name_fa": "خارج ران سیم‌کش (باز کردن پا به طرف)",
+   "name_en": "Cable Hip Abduction",
+   "other_names": [
+    "Standing Cable Abduction"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "G02",
+   "primary": [
+    "glute_med"
+   ],
+   "secondary": [
+    "tfl"
+   ]
+  },
+  {
+   "id": 237,
+   "name_fa": "خارج ران ایستاده دستگاه چندکاره لگن",
+   "name_en": "Multi-Hip Hip Abduction",
+   "other_names": [
+    "Multi Hip",
+    "Total Hip"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه چندکاره لگن",
+   "image": "G02",
+   "primary": [
+    "glute_med"
+   ],
+   "secondary": [
+    "tfl"
+   ]
+  },
+  {
+   "id": 238,
+   "name_fa": "راه رفتن جانبی با کش",
+   "name_en": "Lateral Band Walk",
+   "other_names": [
+    "Monster Walk"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "کش (مینی‌بند)",
+   "image": "G02",
+   "primary": [
+    "glute_med"
+   ],
+   "secondary": [
+    "tfl"
+   ]
+  },
+  {
+   "id": 239,
+   "name_fa": "خیاطه داخل پا / داخل ران دستگاه (اداکتور)",
+   "name_en": "Seated Hip Adduction Machine",
+   "other_names": [
+    "Hip Adduction",
+    "Adductor",
+    "Inner Thigh"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه",
+   "image": "G03",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 240,
+   "name_fa": "داخل ران سیم‌کش (جمع کردن پا)",
+   "name_en": "Cable Hip Adduction",
+   "other_names": [
+    "Standing Cable Adduction"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "G03",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 241,
+   "name_fa": "داخل ران ایستاده دستگاه چندکاره لگن",
+   "name_en": "Multi-Hip Hip Adduction",
+   "other_names": [
+    "Multi Hip",
+    "Total Hip"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه چندکاره لگن",
+   "image": "G03",
+   "primary": [
+    "adductors"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 242,
+   "name_fa": "بالا آوردن زانو با سیم‌کش",
+   "name_en": "Cable Hip Flexion",
+   "other_names": [
+    "Cable Knee Drive"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "G04",
+   "primary": [
+    "hip_flex"
+   ],
+   "secondary": [
+    "rect_fem"
+   ]
+  },
+  {
+   "id": 243,
+   "name_fa": "بالا آوردن زانو با دستگاه چندکاره لگن",
+   "name_en": "Multi-Hip Hip Flexion",
+   "other_names": [
+    "Multi Hip",
+    "Total Hip"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دستگاه چندکاره لگن",
+   "image": "G04",
+   "primary": [
+    "hip_flex"
+   ],
+   "secondary": [
+    "rect_fem"
+   ]
+  },
+  {
+   "id": 244,
+   "name_fa": "پول‌ترو سیم‌کش",
+   "name_en": "Cable Pull-Through",
+   "other_names": [],
+   "group": "باسن و لگن",
+   "equipment": "سیم‌کش + طناب",
+   "image": "G05",
+   "primary": [
+    "glutes",
+    "hams"
+   ],
+   "secondary": [
+    "erectors"
+   ]
+  },
+  {
+   "id": 245,
+   "name_fa": "اسکوات سومو / پلی (دمبل بین پاها)",
+   "name_en": "Dumbbell Sumo Squat",
+   "other_names": [
+    "Plié Squat"
+   ],
+   "group": "باسن و لگن",
+   "equipment": "دمبل یا کتل‌بل",
+   "image": "G06",
+   "primary": [
+    "adductors",
+    "glutes"
+   ],
+   "secondary": [
+    "quads"
+   ]
+  },
+  {
+   "id": 246,
+   "name_fa": "ساق پا ایستاده (دستگاه)",
+   "name_en": "Standing Calf Raise Machine",
+   "other_names": [
+    "Standing Calf"
+   ],
+   "group": "ساق پا",
+   "equipment": "دستگاه",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 247,
+   "name_fa": "ساق پا اسمیت",
+   "name_en": "Smith Machine Calf Raise",
+   "other_names": [],
+   "group": "ساق پا",
+   "equipment": "اسمیت + پله",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 248,
+   "name_fa": "ساق پا با دستگاه پرس پا",
+   "name_en": "Leg Press Calf Raise",
+   "other_names": [
+    "Calf Press"
+   ],
+   "group": "ساق پا",
+   "equipment": "دستگاه پرس پا",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 249,
+   "name_fa": "پرس ساق دستگاه",
+   "name_en": "Machine Calf Extension",
+   "other_names": [
+    "Calf Extension",
+    "Calf Press"
+   ],
+   "group": "ساق پا",
+   "equipment": "دستگاه",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 250,
+   "name_fa": "ساق پا خرکی (دانکی)",
+   "name_en": "Donkey Calf Raise",
+   "other_names": [
+    "Donkey Calf"
+   ],
+   "group": "ساق پا",
+   "equipment": "دستگاه خرکی یا وزن بدن",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 251,
+   "name_fa": "ساق پا تک پا با دمبل",
+   "name_en": "Single-Leg Dumbbell Calf Raise",
+   "other_names": [],
+   "group": "ساق پا",
+   "equipment": "دمبل + پله",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 252,
+   "name_fa": "ساق پا با دستگاه هاک",
+   "name_en": "Hack Machine Calf Raise",
+   "other_names": [],
+   "group": "ساق پا",
+   "equipment": "دستگاه هاک",
+   "image": "CA01",
+   "primary": [
+    "gastroc"
+   ],
+   "secondary": [
+    "soleus"
+   ]
+  },
+  {
+   "id": 253,
+   "name_fa": "ساق پا نشسته (دستگاه)",
+   "name_en": "Seated Calf Raise Machine",
+   "other_names": [
+    "Seated Calf"
+   ],
+   "group": "ساق پا",
+   "equipment": "دستگاه",
+   "image": "CA02",
+   "primary": [
+    "soleus"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 254,
+   "name_fa": "ساق پا نشسته با دمبل روی ران",
+   "name_en": "Seated Dumbbell Calf Raise",
+   "other_names": [],
+   "group": "ساق پا",
+   "equipment": "دمبل + نیمکت",
+   "image": "CA02",
+   "primary": [
+    "soleus"
+   ],
+   "secondary": [
+    "gastroc"
+   ]
+  },
+  {
+   "id": 255,
+   "name_fa": "جلو ساق (بالا آوردن پنجه)",
+   "name_en": "Tibialis Raise",
+   "other_names": [
+    "Tib Raise",
+    "Tib Bar"
+   ],
+   "group": "ساق پا",
+   "equipment": "وزن بدن، تیب‌بار یا دستگاه",
+   "image": "CA03",
+   "primary": [
+    "tib"
+   ],
+   "secondary": []
+  },
+  {
+   "id": 256,
+   "name_fa": "کرانچ (شکم کوتاه)",
+   "name_en": "Crunch",
+   "other_names": [
+    "Floor Crunch"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "تشک",
+   "image": "A01",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 257,
+   "name_fa": "کرانچ وزنه‌دار",
+   "name_en": "Weighted Crunch",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "صفحه وزنه یا دمبل",
+   "image": "A01",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 258,
+   "name_fa": "کرانچ روی تخته شیب‌دار",
+   "name_en": "Decline Crunch",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "تخته شکم",
+   "image": "A01",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 259,
+   "name_fa": "کرانچ سیم‌کش زانو زده (شکم سیم‌کش)",
+   "name_en": "Kneeling Cable Crunch",
+   "other_names": [
+    "Cable Crunch"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "سیم‌کش + طناب",
+   "image": "A01",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 260,
+   "name_fa": "شکم دستگاه (کرانچ دستگاه)",
+   "name_en": "Ab Crunch Machine",
+   "other_names": [
+    "Abdominal",
+    "Abdominal Crunch",
+    "Ab Crunch"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "دستگاه",
+   "image": "A01",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 261,
+   "name_fa": "درازنشست",
+   "name_en": "Sit-up",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "تشک",
+   "image": "A02",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flex",
+    "obliques"
+   ]
+  },
+  {
+   "id": 262,
+   "name_fa": "درازنشست روی تخته شیب‌دار",
+   "name_en": "Decline Sit-up",
+   "other_names": [
+    "Ab Bench"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "تخته شکم",
+   "image": "A02",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flex",
+    "obliques"
+   ]
+  },
+  {
+   "id": 263,
+   "name_fa": "درازنشست وزنه‌دار روی تخته شیب‌دار",
+   "name_en": "Weighted Decline Sit-up",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "تخته شکم + صفحه وزنه",
+   "image": "A02",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flex",
+    "obliques"
+   ]
+  },
+  {
+   "id": 264,
+   "name_fa": "کرانچ معکوس",
+   "name_en": "Reverse Crunch",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "تشک یا نیمکت",
+   "image": "A02",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flex",
+    "obliques"
+   ]
+  },
+  {
+   "id": 265,
+   "name_fa": "کرانچ معکوس سیم‌کش",
+   "name_en": "Cable Reverse Crunch",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "سیم‌کش + مچ‌بند پا",
+   "image": "A02",
+   "primary": [
+    "abs"
+   ],
+   "secondary": [
+    "hip_flex",
+    "obliques"
+   ]
+  },
+  {
+   "id": 266,
+   "name_fa": "زیرشکم خوابیده",
+   "name_en": "Lying Leg Raise",
+   "other_names": [
+    "Lying Leg Lift"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "نیمکت صاف یا زمین",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 267,
+   "name_fa": "زیرشکم آویزان پا صاف (شکم بارفیکس)",
+   "name_en": "Hanging Leg Raise",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "میله بارفیکس",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 268,
+   "name_fa": "زیرشکم آویزان زانو خم",
+   "name_en": "Hanging Knee Raise",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "میله بارفیکس",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 269,
+   "name_fa": "زیرشکم خلبانی / شکم خلبانی (دستگاه)",
+   "name_en": "Captain's Chair Knee Raise",
+   "other_names": [
+    "Vertical Knee Raise",
+    "VKR",
+    "Captain's Chair"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "دستگاه شکم خلبانی (پارالل)",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 270,
+   "name_fa": "پنجه به میله",
+   "name_en": "Toes-to-Bar",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "میله بارفیکس",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 271,
+   "name_fa": "وی‌آپ (چاقویی)",
+   "name_en": "V-Up",
+   "other_names": [
+    "Jackknife"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن (± وزنه)",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 272,
+   "name_fa": "پلانک",
+   "name_en": "Plank",
+   "other_names": [
+    "Front Plank"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A04",
+   "primary": [
+    "tva",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 273,
+   "name_fa": "پلانک وزنه‌دار",
+   "name_en": "Weighted Plank",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "صفحه وزنه",
+   "image": "A04",
+   "primary": [
+    "tva",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 274,
+   "name_fa": "دد باگ",
+   "name_en": "Dead Bug",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A04",
+   "primary": [
+    "tva",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 275,
+   "name_fa": "نگه داشتن قایقی (هالو)",
+   "name_en": "Hollow Body Hold",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A04",
+   "primary": [
+    "tva",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 276,
+   "name_fa": "چرخ شکم (رول‌اوت)",
+   "name_en": "Ab Wheel Rollout",
+   "other_names": [
+    "Ab Roller"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "چرخ شکم",
+   "image": "A05",
+   "primary": [
+    "abs",
+    "tva"
+   ],
+   "secondary": [
+    "lats",
+    "front_delt",
+    "obliques"
+   ]
+  },
+  {
+   "id": 277,
+   "name_fa": "چرخش روسی (روسی تویست)",
+   "name_en": "Russian Twist",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "صفحه وزنه، دمبل یا مدیسن‌بال",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 278,
+   "name_fa": "هیزم‌شکن سیم‌کش (از بالا به پایین)",
+   "name_en": "Cable Woodchopper",
+   "other_names": [
+    "Wood Chop"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "سیم‌کش",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 279,
+   "name_fa": "هیزم‌شکن معکوس سیم‌کش (از پایین به بالا)",
+   "name_en": "Cable Lift",
+   "other_names": [
+    "Reverse Woodchop"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "سیم‌کش",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 280,
+   "name_fa": "دستگاه چرخش تنه (پهلو دستگاه)",
+   "name_en": "Rotary Torso Machine",
+   "other_names": [
+    "Rotary Torso",
+    "Torso Rotation"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "دستگاه",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 281,
+   "name_fa": "کرانچ دوچرخه",
+   "name_en": "Bicycle Crunch",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 282,
+   "name_fa": "پالوف پرس (ضد چرخش)",
+   "name_en": "Pallof Press",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "سیم‌کش یا کش",
+   "image": "A06",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "abs"
+   ]
+  },
+  {
+   "id": 283,
+   "name_fa": "پهلو دمبل (خم شدن به طرف)",
+   "name_en": "Dumbbell Side Bend",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "دمبل",
+   "image": "A07",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "ql"
+   ]
+  },
+  {
+   "id": 284,
+   "name_fa": "پهلو روی میز فیله کمر",
+   "name_en": "Roman Chair Side Bend",
+   "other_names": [
+    "Weighted Roman Chair Side Bend"
+   ],
+   "group": "شکم و پهلو",
+   "equipment": "نیمکت فیله کمر (± وزنه)",
+   "image": "A07",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "ql"
+   ]
+  },
+  {
+   "id": 285,
+   "name_fa": "پلانک پهلو",
+   "name_en": "Side Plank",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A08",
+   "primary": [
+    "obliques"
+   ],
+   "secondary": [
+    "ql",
+    "glute_med"
+   ]
+  },
+  {
+   "id": 286,
+   "name_fa": "کوهنورد (مانتین کلایمبر)",
+   "name_en": "Mountain Climber",
+   "other_names": [],
+   "group": "شکم و پهلو",
+   "equipment": "وزن بدن",
+   "image": "A03",
+   "primary": [
+    "hip_flex",
+    "abs"
+   ],
+   "secondary": [
+    "obliques"
+   ]
+  },
+  {
+   "id": 287,
+   "name_fa": "فیله کمر ۴۵ درجه (هایپراکستنشن)",
+   "name_en": "45-Degree Back Extension",
+   "other_names": [
+    "Hyperextension",
+    "45° Back Extension",
+    "Roman Chair"
+   ],
+   "group": "فیله کمر",
+   "equipment": "میز فیله کمر (± صفحه وزنه)",
+   "image": "L01",
+   "primary": [
+    "erectors"
+   ],
+   "secondary": [
+    "glutes",
+    "hams"
+   ]
+  },
+  {
+   "id": 288,
+   "name_fa": "فیله کمر افقی",
+   "name_en": "Horizontal Back Extension",
+   "other_names": [
+    "Roman Chair"
+   ],
+   "group": "فیله کمر",
+   "equipment": "میز فیله افقی (± صفحه وزنه)",
+   "image": "L01",
+   "primary": [
+    "erectors"
+   ],
+   "secondary": [
+    "glutes",
+    "hams"
+   ]
+  },
+  {
+   "id": 289,
+   "name_fa": "فیله کمر دستگاه",
+   "name_en": "Back Extension Machine",
+   "other_names": [
+    "Back Extension",
+    "Lower Back"
+   ],
+   "group": "فیله کمر",
+   "equipment": "دستگاه",
+   "image": "L01",
+   "primary": [
+    "erectors"
+   ],
+   "secondary": [
+    "glutes",
+    "hams"
+   ]
+  },
+  {
+   "id": 290,
+   "name_fa": "ددلیفت (لیفت مرده)",
+   "name_en": "Conventional Deadlift",
+   "other_names": [
+    "Deadlift"
+   ],
+   "group": "فیله کمر",
+   "equipment": "هالتر",
+   "image": "L02",
+   "primary": [
+    "glutes",
+    "hams",
+    "erectors"
+   ],
+   "secondary": [
+    "quads",
+    "traps",
+    "lats",
+    "grip"
+   ]
+  },
+  {
+   "id": 291,
+   "name_fa": "ددلیفت با مکث",
+   "name_en": "Paused Deadlift",
+   "other_names": [],
+   "group": "فیله کمر",
+   "equipment": "هالتر",
+   "image": "L02",
+   "primary": [
+    "glutes",
+    "hams",
+    "erectors"
+   ],
+   "secondary": [
+    "quads",
+    "traps",
+    "lats",
+    "grip"
+   ]
+  },
+  {
+   "id": 292,
+   "name_fa": "ددلیفت سومو (پا باز)",
+   "name_en": "Sumo Deadlift",
+   "other_names": [],
+   "group": "فیله کمر",
+   "equipment": "هالتر",
+   "image": "L03",
+   "primary": [
+    "glutes",
+    "adductors",
+    "quads"
+   ],
+   "secondary": [
+    "hams",
+    "erectors",
+    "traps"
+   ]
+  },
+  {
+   "id": 293,
+   "name_fa": "ددلیفت ترپ‌بار (هالتر شش‌ضلعی)",
+   "name_en": "Trap Bar Deadlift",
+   "other_names": [
+    "Hex Bar Deadlift"
+   ],
+   "group": "فیله کمر",
+   "equipment": "ترپ‌بار",
+   "image": "L04",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hams",
+    "erectors",
+    "traps",
+    "grip"
+   ]
+  },
+  {
+   "id": 294,
+   "name_fa": "ددلیفت از روی رک (رک پول)",
+   "name_en": "Rack Pull",
+   "other_names": [
+    "Block Pull"
+   ],
+   "group": "فیله کمر",
+   "equipment": "هالتر + رک",
+   "image": "L05",
+   "primary": [
+    "erectors",
+    "traps"
+   ],
+   "secondary": [
+    "glutes",
+    "lats",
+    "grip"
+   ]
+  },
+  {
+   "id": 295,
+   "name_fa": "فیله کمر برعکس (ریورس هایپر)",
+   "name_en": "Reverse Hyperextension",
+   "other_names": [
+    "Reverse Hyper"
+   ],
+   "group": "فیله کمر",
+   "equipment": "دستگاه ریورس هایپر یا نیمکت بلند",
+   "image": "G05",
+   "primary": [
+    "glutes",
+    "hams"
+   ],
+   "secondary": [
+    "erectors"
+   ]
+  },
+  {
+   "id": 296,
+   "name_fa": "پاور کلین",
+   "name_en": "Power Clean",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "هالتر",
+   "image": "W01",
+   "primary": [
+    "glutes",
+    "quads",
+    "hams",
+    "traps"
+   ],
+   "secondary": [
+    "delts",
+    "erectors",
+    "calves"
+   ]
+  },
+  {
+   "id": 297,
+   "name_fa": "هنگ کلین (کلین از ارتفاع ران)",
+   "name_en": "Hang Clean",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "هالتر",
+   "image": "W01",
+   "primary": [
+    "glutes",
+    "quads",
+    "hams",
+    "traps"
+   ],
+   "secondary": [
+    "delts",
+    "erectors",
+    "calves"
+   ]
+  },
+  {
+   "id": 298,
+   "name_fa": "کلین کامل",
+   "name_en": "Clean",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "هالتر",
+   "image": "W01",
+   "primary": [
+    "glutes",
+    "quads",
+    "hams",
+    "traps"
+   ],
+   "secondary": [
+    "delts",
+    "erectors",
+    "calves"
+   ]
+  },
+  {
+   "id": 299,
+   "name_fa": "دوضرب",
+   "name_en": "Clean and Jerk",
+   "other_names": [
+    "C&J"
+   ],
+   "group": "کل بدن",
+   "equipment": "هالتر وزنه‌برداری",
+   "image": "W02",
+   "primary": [
+    "quads",
+    "glutes",
+    "hams",
+    "traps",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs",
+    "erectors"
+   ]
+  },
+  {
+   "id": 300,
+   "name_fa": "یک‌ضرب",
+   "name_en": "Barbell Snatch",
+   "other_names": [
+    "Snatch"
+   ],
+   "group": "کل بدن",
+   "equipment": "هالتر وزنه‌برداری",
+   "image": "W02",
+   "primary": [
+    "quads",
+    "glutes",
+    "hams",
+    "traps",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs",
+    "erectors"
+   ]
+  },
+  {
+   "id": 301,
+   "name_fa": "یک‌ضرب دمبل (اسنچ دمبل)",
+   "name_en": "Dumbbell Snatch",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "دمبل",
+   "image": "W02",
+   "primary": [
+    "quads",
+    "glutes",
+    "hams",
+    "traps",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs",
+    "erectors"
+   ]
+  },
+  {
+   "id": 302,
+   "name_fa": "سوئینگ کتل‌بل",
+   "name_en": "Kettlebell Swing",
+   "other_names": [
+    "Russian KB Swing"
+   ],
+   "group": "کل بدن",
+   "equipment": "کتل‌بل",
+   "image": "G05",
+   "primary": [
+    "glutes",
+    "hams"
+   ],
+   "secondary": [
+    "erectors"
+   ]
+  },
+  {
+   "id": 303,
+   "name_fa": "تراستر هالتر (اسکوات + سرشانه)",
+   "name_en": "Barbell Thruster",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "هالتر",
+   "image": "W03",
+   "primary": [
+    "quads",
+    "glutes",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  {
+   "id": 304,
+   "name_fa": "تراستر دمبل",
+   "name_en": "Dumbbell Thruster",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "دمبل",
+   "image": "W03",
+   "primary": [
+    "quads",
+    "glutes",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  {
+   "id": 305,
+   "name_fa": "وال بال",
+   "name_en": "Wall Ball",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "مدیسن‌بال",
+   "image": "W03",
+   "primary": [
+    "quads",
+    "glutes",
+    "delts"
+   ],
+   "secondary": [
+    "triceps",
+    "abs"
+   ]
+  },
+  {
+   "id": 306,
+   "name_fa": "پوش پرس هالتر",
+   "name_en": "Barbell Push Press",
+   "other_names": [
+    "Push Press"
+   ],
+   "group": "کل بدن",
+   "equipment": "هالتر",
+   "image": "W04",
+   "primary": [
+    "delts",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "traps",
+    "calves",
+    "abs"
+   ]
+  },
+  {
+   "id": 307,
+   "name_fa": "پوش پرس دمبل",
+   "name_en": "Dumbbell Push Press",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "دمبل",
+   "image": "W04",
+   "primary": [
+    "delts",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "traps",
+    "calves",
+    "abs"
+   ]
+  },
+  {
+   "id": 308,
+   "name_fa": "کلین و پرس کتل‌بل",
+   "name_en": "Kettlebell Clean and Press",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "کتل‌بل",
+   "image": "W04",
+   "primary": [
+    "delts",
+    "triceps",
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "traps",
+    "calves",
+    "abs"
+   ]
+  },
+  {
+   "id": 309,
+   "name_fa": "ترکیش گت‌آپ",
+   "name_en": "Turkish Get-Up",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "کتل‌بل یا دمبل",
+   "image": "W05",
+   "primary": [
+    "delts",
+    "abs",
+    "obliques"
+   ],
+   "secondary": [
+    "glutes",
+    "quads",
+    "triceps"
+   ]
+  },
+  {
+   "id": 310,
+   "name_fa": "هل دادن سورتمه (اسلد پوش)",
+   "name_en": "Sled Push",
+   "other_names": [
+    "Prowler Push"
+   ],
+   "group": "کل بدن",
+   "equipment": "سورتمه + صفحه وزنه",
+   "image": "W06",
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "abs",
+    "delts",
+    "triceps"
+   ]
+  },
+  {
+   "id": 311,
+   "name_fa": "کشیدن سورتمه به عقب",
+   "name_en": "Backward Sled Drag",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "سورتمه + صفحه وزنه",
+   "image": "W06",
+   "primary": [
+    "quads",
+    "glutes",
+    "calves"
+   ],
+   "secondary": [
+    "abs",
+    "delts",
+    "triceps"
+   ]
+  },
+  {
+   "id": 312,
+   "name_fa": "کوبیدن توپ مدیسن‌بال",
+   "name_en": "Medicine Ball Slam",
+   "other_names": [
+    "Ball Slam"
+   ],
+   "group": "کل بدن",
+   "equipment": "مدیسن‌بال (اسلم‌بال)",
+   "image": "W07",
+   "primary": [
+    "abs",
+    "lats"
+   ],
+   "secondary": [
+    "delts",
+    "triceps",
+    "glutes"
+   ]
+  },
+  {
+   "id": 313,
+   "name_fa": "طناب نبرد (بتل روپ)",
+   "name_en": "Battle Rope",
+   "other_names": [
+    "Battle Ropes",
+    "Power Rope"
+   ],
+   "group": "کل بدن",
+   "equipment": "طناب سنگین",
+   "image": "W08",
+   "primary": [
+    "delts",
+    "forearm_all"
+   ],
+   "secondary": [
+    "abs",
+    "biceps",
+    "triceps"
+   ]
+  },
+  {
+   "id": 314,
+   "name_fa": "زیربغل دمبل در حالت پلانک (رنگید رو)",
+   "name_en": "Renegade Row",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "دمبل",
+   "image": "W09",
+   "primary": [
+    "lats",
+    "rhomboids"
+   ],
+   "secondary": [
+    "obliques",
+    "abs",
+    "rear_delt",
+    "biceps"
+   ]
+  },
+  {
+   "id": 315,
+   "name_fa": "برپی",
+   "name_en": "Burpee",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "وزن بدن",
+   "image": "W10",
+   "primary": [
+    "quads",
+    "glutes",
+    "chest"
+   ],
+   "secondary": [
+    "front_delt",
+    "triceps",
+    "abs"
+   ]
+  },
+  {
+   "id": 316,
+   "name_fa": "پرش روی جعبه",
+   "name_en": "Box Jump",
+   "other_names": [],
+   "group": "کل بدن",
+   "equipment": "جعبه پرش",
+   "image": "CR05",
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hams",
+    "calves"
+   ]
+  },
+  {
+   "id": 317,
+   "name_fa": "تردمیل",
+   "name_en": "Treadmill",
+   "other_names": [
+    "Running Machine"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR01",
+   "primary": [
+    "quads",
+    "hams",
+    "calves"
+   ],
+   "secondary": [
+    "glutes",
+    "hip_flex"
+   ]
+  },
+  {
+   "id": 318,
+   "name_fa": "دوچرخه ثابت",
+   "name_en": "Upright Stationary Bike",
+   "other_names": [
+    "Stationary Bike",
+    "Upright Bike"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hams",
+    "calves"
+   ]
+  },
+  {
+   "id": 319,
+   "name_fa": "دوچرخه اسپینینگ",
+   "name_en": "Spin Bike",
+   "other_names": [
+    "Spinning Bike"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hams",
+    "calves"
+   ]
+  },
+  {
+   "id": 320,
+   "name_fa": "دوچرخه نشسته پشتی‌دار",
+   "name_en": "Recumbent Bike",
+   "other_names": [],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR02",
+   "primary": [
+    "quads"
+   ],
+   "secondary": [
+    "glutes",
+    "hams",
+    "calves"
+   ]
+  },
+  {
+   "id": 321,
+   "name_fa": "الپتیکال (اسکی فضایی)",
+   "name_en": "Elliptical / Cross Trainer",
+   "other_names": [
+    "Cross Trainer",
+    "Elliptical"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR03",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "hams",
+    "calves",
+    "delts"
+   ]
+  },
+  {
+   "id": 322,
+   "name_fa": "روئینگ (قایقرانی)",
+   "name_en": "Rowing Machine",
+   "other_names": [
+    "Rower",
+    "Indoor Rower"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR04",
+   "primary": [
+    "quads",
+    "lats",
+    "glutes"
+   ],
+   "secondary": [
+    "hams",
+    "rhomboids",
+    "biceps",
+    "erectors"
+   ]
+  },
+  {
+   "id": 323,
+   "name_fa": "پله‌نورد",
+   "name_en": "Stair Climber",
+   "other_names": [
+    "StairMaster",
+    "Stepmill"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR05",
+   "primary": [
+    "glutes",
+    "quads"
+   ],
+   "secondary": [
+    "hams",
+    "calves"
+   ]
+  },
+  {
+   "id": 324,
+   "name_fa": "ایربایک",
+   "name_en": "Air Bike",
+   "other_names": [
+    "Assault Bike",
+    "Fan Bike"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "دستگاه",
+   "image": "CR06",
+   "primary": [
+    "quads",
+    "glutes"
+   ],
+   "secondary": [
+    "delts",
+    "chest",
+    "lats"
+   ]
+  },
+  {
+   "id": 325,
+   "name_fa": "طناب‌زنی",
+   "name_en": "Jump Rope",
+   "other_names": [
+    "Skipping Rope"
+   ],
+   "group": "هوازی (کاردیو)",
+   "equipment": "طناب",
+   "image": "CR07",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [
+    "quads",
+    "delts"
+   ]
+  }
+ ],
+ "search": {
+  "synonyms": {
+   "شونه": [
+    "شانه"
+   ],
+   "سرشونه": [
+    "سرشانه"
+   ],
+   "لت": [
+    "زیربغل"
+   ],
+   "لات": [
+    "زیربغل"
+   ],
+   "زیربغل": [
+    "لت"
+   ],
+   "ابداکشن": [
+    "ابداکتور",
+    "خارج ران"
+   ],
+   "ابداکتور": [
+    "خارج ران"
+   ],
+   "اداکشن": [
+    "اداکتور",
+    "داخل ران"
+   ],
+   "اداکتور": [
+    "داخل ران"
+   ],
+   "لانگز": [
+    "لانج"
+   ],
+   "لانژ": [
+    "لانج"
+   ],
+   "تخت": [
+    "صاف"
+   ],
+   "خنثی": [
+    "موازی",
+    "چکشی"
+   ],
+   "گریپ": [
+    "دست"
+   ],
+   "کابل": [
+    "سیم‌کش"
+   ],
+   "سیمکش": [
+    "سیم‌کش"
+   ],
+   "اسکات": [
+    "اسکوات"
+   ],
+   "ددلیف": [
+    "ددلیفت"
+   ],
+   "جلوبازو": [
+    "جلو بازو"
+   ],
+   "پشتبازو": [
+    "پشت بازو"
+   ],
+   "جلوپا": [
+    "جلو پا"
+   ],
+   "پشتپا": [
+    "پشت پا"
+   ],
+   "پشت‌ران": [
+    "پشت ران"
+   ],
+   "جلوران": [
+    "جلو ران"
+   ],
+   "پرسی": [
+    "پرس"
+   ],
+   "دمبلی": [
+    "دمبل"
+   ],
+   "هالتری": [
+    "هالتر"
+   ],
+   "کول": [
+    "شراگ"
+   ],
+   "شراگ": [
+    "کول"
+   ]
+  },
+  "stopwords": [
+   "با",
+   "روی",
+   "از",
+   "به",
+   "و",
+   "در",
+   "را",
+   "حرکت"
+  ]
+ },
+ "stats_rules_fa": [
+  "۱) شناسه‌های ترکیبی primary و secondary را با expands_to باز کن (مثلاً delts → front_delt, side_delt, rear_delt).",
+  "۲) P = مجموعهٔ باز شدهٔ primary، S = مجموعهٔ باز شدهٔ secondary منهای P (اگر ماهیچه‌ای هم اصلی و هم کمکی بود فقط اصلی است).",
+  "۳) برای هر حرکت با n ست: هر ماهیچه در P → قرمز += n، هر ماهیچه در S → زرد += n.",
+  "۴) امتیاز = قرمز + ۰٫۵ × زرد (روش fractional؛ Pelland و همکاران ۲۰۲۴).",
+  "۵) فقط ماهیچه‌های stats_row=true سطر دارند؛ ترتیب: امتیاز نزولی، در تساوی قرمز بیشتر، بعد ترتیب گروه.",
+  "۶) سطرهایی که قرمز و زردشان هر دو صفر است نمایش داده نمی‌شوند."
+ ]
+}
