@@ -5559,11 +5559,10 @@
    "equipment": "دمبل",
    "image": "A07",
    "primary": [
-    "obliques"
-   ],
-   "secondary": [
+    "obliques",
     "ql"
-   ]
+   ],
+   "secondary": []
   },
   {
    "id": 284,
@@ -5576,11 +5575,10 @@
    "equipment": "نیمکت فیله کمر (± وزنه)",
    "image": "A07",
    "primary": [
-    "obliques"
-   ],
-   "secondary": [
+    "obliques",
     "ql"
-   ]
+   ],
+   "secondary": []
   },
   {
    "id": 285,
@@ -5591,10 +5589,10 @@
    "equipment": "وزن بدن",
    "image": "A08",
    "primary": [
-    "obliques"
+    "obliques",
+    "ql"
    ],
    "secondary": [
-    "ql",
     "glute_med",
     "tva"
    ],
