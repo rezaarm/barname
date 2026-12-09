@@ -1,4 +1,4 @@
-const C='gymlogx-v9',P='gymlogx-';
+const C='gymlogx-v10',P='gymlogx-';
 const F=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./data/exercises_app.json','./images/avatars/male.png','./images/avatars/female.png'];
 const SCOPE=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});

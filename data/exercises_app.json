@@ -6152,10 +6152,10 @@
    "equipment": "طناب سنگین",
    "image": "W08",
    "primary": [
-    "delts",
-    "forearm_all"
+    "delts"
    ],
    "secondary": [
+    "wrist_flex",
     "abs",
     "biceps",
     "triceps"
