@@ -3682,7 +3682,8 @@
    ],
    "secondary": [
     "abs",
-    "obliques"
+    "obliques",
+    "ql"
    ],
    "measure": "hold"
   },
@@ -4486,7 +4487,8 @@
    ],
    "secondary": [
     "glute_med",
-    "erectors"
+    "erectors",
+    "ql"
    ]
   },
   {
@@ -6022,7 +6024,8 @@
    "secondary": [
     "glutes",
     "quads",
-    "triceps"
+    "triceps",
+    "ql"
    ]
   },
   {
