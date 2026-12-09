@@ -1971,7 +1971,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -1991,7 +1992,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2012,7 +2014,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2032,7 +2035,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2053,7 +2057,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2073,7 +2078,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2093,7 +2099,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2111,7 +2118,8 @@
     "side_delt",
     "triceps",
     "upper_traps",
-    "serratus"
+    "serratus",
+    "supraspinatus"
    ]
   },
   {
@@ -2128,7 +2136,8 @@
    ],
    "secondary": [
     "triceps",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2147,7 +2156,8 @@
    ],
    "secondary": [
     "triceps",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2289,7 +2299,8 @@
    ],
    "secondary": [
     "upper_chest",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2305,7 +2316,8 @@
    ],
    "secondary": [
     "upper_chest",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2321,7 +2333,8 @@
    ],
    "secondary": [
     "upper_chest",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2337,7 +2350,8 @@
    ],
    "secondary": [
     "upper_chest",
-    "upper_traps"
+    "upper_traps",
+    "supraspinatus"
    ]
   },
   {
@@ -2497,12 +2511,12 @@
    "equipment": "دمبل + نیمکت شیب‌دار",
    "image": "S10",
    "primary": [
-    "lower_traps"
+    "lower_traps",
+    "supraspinatus"
    ],
    "secondary": [
     "side_delt",
-    "rear_delt",
-    "supraspinatus"
+    "rear_delt"
    ]
   },
   {
@@ -2540,7 +2554,8 @@
    ],
    "secondary": [
     "front_delt",
-    "biceps"
+    "biceps",
+    "supraspinatus"
    ]
   },
   {
@@ -2557,7 +2572,8 @@
    ],
    "secondary": [
     "front_delt",
-    "biceps"
+    "biceps",
+    "supraspinatus"
    ]
   },
   {
@@ -2574,7 +2590,8 @@
    ],
    "secondary": [
     "front_delt",
-    "biceps"
+    "biceps",
+    "supraspinatus"
    ]
   },
   {
@@ -2591,7 +2608,8 @@
    ],
    "secondary": [
     "front_delt",
-    "biceps"
+    "biceps",
+    "supraspinatus"
    ]
   },
   {
@@ -2608,7 +2626,8 @@
    ],
    "secondary": [
     "front_delt",
-    "biceps"
+    "biceps",
+    "supraspinatus"
    ]
   },
   {
