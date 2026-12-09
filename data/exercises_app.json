@@ -1193,11 +1193,11 @@
    "image": "C07",
    "primary": [
     "chest",
-    "lats"
+    "lats",
+    "teres"
    ],
    "secondary": [
     "triceps_long",
-    "teres",
     "serratus"
    ]
   },
@@ -1211,11 +1211,11 @@
    "image": "C07",
    "primary": [
     "chest",
-    "lats"
+    "lats",
+    "teres"
    ],
    "secondary": [
     "triceps_long",
-    "teres",
     "serratus"
    ]
   },
@@ -1234,7 +1234,8 @@
    ],
    "secondary": [
     "front_delt",
-    "chest"
+    "chest",
+    "subscap"
    ]
   },
   {
@@ -1252,7 +1253,8 @@
    ],
    "secondary": [
     "front_delt",
-    "chest"
+    "chest",
+    "subscap"
    ]
   },
   {
@@ -1927,10 +1929,10 @@
    "equipment": "سیم‌کش + میله یا طناب",
    "image": "B06",
    "primary": [
-    "lats"
+    "lats",
+    "teres"
    ],
    "secondary": [
-    "teres",
     "triceps_long",
     "wrist_flex"
    ]
@@ -1946,10 +1948,10 @@
    "equipment": "دستگاه",
    "image": "B06",
    "primary": [
-    "lats"
+    "lats",
+    "teres"
    ],
    "secondary": [
-    "teres",
     "triceps_long"
    ]
   },
@@ -2370,7 +2372,9 @@
    ],
    "secondary": [
     "rhomboids",
-    "mid_traps"
+    "mid_traps",
+    "lower_traps",
+    "infraspinatus"
    ]
   },
   {
@@ -2388,7 +2392,9 @@
    ],
    "secondary": [
     "rhomboids",
-    "mid_traps"
+    "mid_traps",
+    "lower_traps",
+    "infraspinatus"
    ]
   },
   {
@@ -2408,7 +2414,9 @@
    ],
    "secondary": [
     "rhomboids",
-    "mid_traps"
+    "mid_traps",
+    "lower_traps",
+    "infraspinatus"
    ]
   },
   {
@@ -2426,7 +2434,9 @@
    ],
    "secondary": [
     "rhomboids",
-    "mid_traps"
+    "mid_traps",
+    "lower_traps",
+    "infraspinatus"
    ]
   },
   {
@@ -2463,7 +2473,8 @@
     "infraspinatus"
    ],
    "secondary": [
-    "rear_delt"
+    "rear_delt",
+    "lower_traps"
    ]
   },
   {
@@ -2478,7 +2489,8 @@
     "infraspinatus"
    ],
    "secondary": [
-    "rear_delt"
+    "rear_delt",
+    "lower_traps"
    ]
   },
   {
@@ -6466,6 +6478,65 @@
    "met": {
     "moderate": 11.0
    }
+  },
+  {
+   "id": 326,
+   "name_fa": "شنا پلاس (شنا با باز کردن کتف)",
+   "name_en": "Push-Up Plus",
+   "other_names": [
+    "Push Up Plus",
+    "پوش آپ پلاس"
+   ],
+   "group": "سینه",
+   "equipment": "وزن بدن",
+   "image": "C10",
+   "primary": [
+    "subscap",
+    "serratus"
+   ],
+   "secondary": [
+    "chest",
+    "triceps",
+    "front_delt"
+   ]
+  },
+  {
+   "id": 327,
+   "name_fa": "چرخش داخلی شانه دمبل (خوابیده به پهلو)",
+   "name_en": "Side-Lying Dumbbell Internal Rotation",
+   "other_names": [],
+   "group": "سرشانه",
+   "equipment": "دمبل",
+   "image": "S09",
+   "primary": [
+    "subscap"
+   ],
+   "secondary": [
+    "chest",
+    "lats",
+    "teres"
+   ]
+  },
+  {
+   "id": 328,
+   "name_fa": "نشر T خوابیده روی نیمکت شیب‌دار",
+   "name_en": "Prone Incline T-Raise",
+   "other_names": [
+    "T Raise",
+    "نشر T"
+   ],
+   "group": "سرشانه",
+   "equipment": "دمبل + نیمکت شیب‌دار",
+   "image": "S12",
+   "primary": [
+    "mid_traps",
+    "lower_traps"
+   ],
+   "secondary": [
+    "rear_delt",
+    "rhomboids",
+    "infraspinatus"
+   ]
   }
  ],
  "search": {
