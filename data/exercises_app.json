@@ -6137,7 +6137,13 @@
    "secondary": [
     "glutes",
     "hip_flex"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 3.8,
+    "moderate": 4.8,
+    "vigorous": 9.3
+   }
   },
   {
    "id": 318,
@@ -6157,7 +6163,13 @@
     "glutes",
     "hams",
     "calves"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 4.0,
+    "moderate": 6.0,
+    "vigorous": 8.0
+   }
   },
   {
    "id": 319,
@@ -6176,7 +6188,13 @@
     "glutes",
     "hams",
     "calves"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 4.0,
+    "moderate": 6.0,
+    "vigorous": 9.0
+   }
   },
   {
    "id": 320,
@@ -6193,7 +6211,13 @@
     "glutes",
     "hams",
     "calves"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 4.0,
+    "moderate": 6.0,
+    "vigorous": 8.0
+   }
   },
   {
    "id": 321,
@@ -6214,7 +6238,12 @@
     "hams",
     "calves",
     "delts"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "moderate": 5.0,
+    "vigorous": 9.0
+   }
   },
   {
    "id": 322,
@@ -6237,7 +6266,13 @@
     "rhomboids",
     "biceps",
     "erectors"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 5.0,
+    "moderate": 7.5,
+    "vigorous": 11.0
+   }
   },
   {
    "id": 323,
@@ -6257,7 +6292,11 @@
    "secondary": [
     "hams",
     "calves"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "moderate": 9.3
+   }
   },
   {
    "id": 324,
@@ -6278,7 +6317,13 @@
     "delts",
     "chest",
     "lats"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "light": 4.0,
+    "moderate": 6.0,
+    "vigorous": 8.0
+   }
   },
   {
    "id": 325,
@@ -6296,7 +6341,11 @@
    "secondary": [
     "quads",
     "delts"
-   ]
+   ],
+   "measure": "time",
+   "met": {
+    "moderate": 11.0
+   }
   }
  ],
  "search": {
