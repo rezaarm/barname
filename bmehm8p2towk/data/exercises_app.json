@@ -3560,7 +3560,8 @@
    "primary": [
     "forearm_all"
    ],
-   "secondary": []
+   "secondary": [],
+   "measure": "hold"
   },
   {
    "id": 171,
@@ -3573,7 +3574,8 @@
    "primary": [
     "forearm_all"
    ],
-   "secondary": []
+   "secondary": [],
+   "measure": "hold"
   },
   {
    "id": 172,
@@ -3659,7 +3661,8 @@
    "secondary": [
     "abs",
     "obliques"
-   ]
+   ],
+   "measure": "hold"
   },
   {
    "id": 178,
@@ -3679,7 +3682,9 @@
    "secondary": [
     "upper_traps",
     "glute_med"
-   ]
+   ],
+   "measure": "hold",
+   "per_side": true
   },
   {
    "id": 179,
@@ -4060,7 +4065,8 @@
    "primary": [
     "quads"
    ],
-   "secondary": []
+   "secondary": [],
+   "measure": "hold"
   },
   {
    "id": 201,
@@ -5295,7 +5301,8 @@
    ],
    "secondary": [
     "obliques"
-   ]
+   ],
+   "measure": "hold"
   },
   {
    "id": 273,
@@ -5311,7 +5318,8 @@
    ],
    "secondary": [
     "obliques"
-   ]
+   ],
+   "measure": "hold"
   },
   {
    "id": 274,
@@ -5343,7 +5351,8 @@
    ],
    "secondary": [
     "obliques"
-   ]
+   ],
+   "measure": "hold"
   },
   {
    "id": 276,
@@ -5508,7 +5517,9 @@
    "secondary": [
     "ql",
     "glute_med"
-   ]
+   ],
+   "measure": "hold",
+   "per_side": true
   },
   {
    "id": 286,
