@@ -1535,7 +1535,8 @@
    ],
    "secondary": [
     "biceps",
-    "rear_delt"
+    "rear_delt",
+    "lower_traps"
    ]
   },
   {
@@ -1553,7 +1554,8 @@
    ],
    "secondary": [
     "biceps",
-    "rear_delt"
+    "rear_delt",
+    "lower_traps"
    ]
   },
   {
@@ -1575,7 +1577,8 @@
    ],
    "secondary": [
     "biceps",
-    "rear_delt"
+    "rear_delt",
+    "lower_traps"
    ]
   },
   {
@@ -1855,7 +1858,8 @@
    ],
    "secondary": [
     "lats",
-    "biceps"
+    "biceps",
+    "lower_traps"
    ]
   },
   {
@@ -1876,7 +1880,8 @@
    ],
    "secondary": [
     "lats",
-    "biceps"
+    "biceps",
+    "lower_traps"
    ]
   },
   {
@@ -2394,7 +2399,8 @@
    "secondary": [
     "mid_traps",
     "rhomboids",
-    "rotator"
+    "rotator",
+    "lower_traps"
    ]
   },
   {
