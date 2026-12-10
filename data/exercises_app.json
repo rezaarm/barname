@@ -556,8 +556,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -575,8 +574,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -594,8 +592,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -615,8 +612,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -635,8 +631,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -655,8 +650,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -674,8 +668,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -693,8 +686,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -712,8 +704,7 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps",
-    "lower_chest"
+    "triceps"
    ]
   },
   {
@@ -1001,8 +992,7 @@
     "triceps"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1018,8 +1008,7 @@
     "triceps"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1036,8 +1025,7 @@
     "chest"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1057,8 +1045,7 @@
     "chest"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1076,8 +1063,7 @@
     "chest"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1092,8 +1078,7 @@
     "chest"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1110,8 +1095,7 @@
     "chest"
    ],
    "secondary": [
-    "front_delt",
-    "lower_chest"
+    "front_delt"
    ]
   },
   {
@@ -1193,10 +1177,10 @@
    "image": "C07",
    "primary": [
     "chest",
-    "lats",
-    "teres"
+    "lats"
    ],
    "secondary": [
+    "teres",
     "triceps_long",
     "serratus"
    ]
@@ -1211,10 +1195,10 @@
    "image": "C07",
    "primary": [
     "chest",
-    "lats",
-    "teres"
+    "lats"
    ],
    "secondary": [
+    "teres",
     "triceps_long",
     "serratus"
    ]
