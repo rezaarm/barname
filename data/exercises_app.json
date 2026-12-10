@@ -556,7 +556,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -574,7 +575,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -592,7 +594,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -612,7 +615,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -631,7 +635,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -650,7 +655,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -668,7 +674,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -686,7 +693,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -704,7 +712,8 @@
    ],
    "secondary": [
     "front_delt",
-    "triceps"
+    "triceps",
+    "lower_chest"
    ]
   },
   {
@@ -992,7 +1001,8 @@
     "triceps"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1008,7 +1018,8 @@
     "triceps"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1025,7 +1036,8 @@
     "chest"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1045,7 +1057,8 @@
     "chest"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1063,7 +1076,8 @@
     "chest"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1078,7 +1092,8 @@
     "chest"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1095,7 +1110,8 @@
     "chest"
    ],
    "secondary": [
-    "front_delt"
+    "front_delt",
+    "lower_chest"
    ]
   },
   {
@@ -1176,10 +1192,10 @@
    "equipment": "دمبل + نیمکت صاف",
    "image": "C07",
    "primary": [
-    "chest",
-    "lats"
+    "chest"
    ],
    "secondary": [
+    "lats",
     "teres",
     "triceps_long",
     "serratus"
@@ -1194,10 +1210,10 @@
    "equipment": "هالتر + نیمکت صاف",
    "image": "C07",
    "primary": [
-    "chest",
-    "lats"
+    "chest"
    ],
    "secondary": [
+    "lats",
     "teres",
     "triceps_long",
     "serratus"
@@ -2439,7 +2455,7 @@
    "secondary": [
     "mid_traps",
     "rhomboids",
-    "rotator",
+    "infraspinatus",
     "lower_traps"
    ]
   },
@@ -3307,7 +3323,7 @@
    "equipment": "دمبل",
    "image": "TR01",
    "primary": [
-    "triceps"
+    "triceps_long"
    ],
    "secondary": []
   },
@@ -3320,7 +3336,7 @@
    "equipment": "دمبل",
    "image": "TR01",
    "primary": [
-    "triceps"
+    "triceps_long"
    ],
    "secondary": []
   },
@@ -3335,7 +3351,7 @@
    "equipment": "هالتر EZ + نیمکت پشتی‌دار",
    "image": "TR01",
    "primary": [
-    "triceps"
+    "triceps_long"
    ],
    "secondary": []
   },
@@ -3350,7 +3366,7 @@
    "equipment": "سیم‌کش + طناب",
    "image": "TR01",
    "primary": [
-    "triceps"
+    "triceps_long"
    ],
    "secondary": []
   },
@@ -3957,7 +3973,9 @@
     "glutes"
    ],
    "secondary": [
-    "adductors"
+    "adductors",
+    "erectors",
+    "abs"
    ]
   },
   {
@@ -6134,8 +6152,7 @@
    ],
    "secondary": [
     "abs",
-    "delts",
-    "triceps"
+    "wrist_flex"
    ]
   },
   {
