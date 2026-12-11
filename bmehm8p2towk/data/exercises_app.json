@@ -3602,9 +3602,7 @@
    "primary": [
     "wrist_ext"
    ],
-   "secondary": [
-    "brachiorad"
-   ]
+   "secondary": []
   },
   {
    "id": 168,
@@ -3617,9 +3615,7 @@
    "primary": [
     "wrist_ext"
    ],
-   "secondary": [
-    "brachiorad"
-   ]
+   "secondary": []
   },
   {
    "id": 169,
