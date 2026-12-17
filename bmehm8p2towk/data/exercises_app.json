@@ -6518,6 +6518,30 @@
     "rhomboids",
     "infraspinatus"
    ]
+  },
+  {
+   "id": 329,
+   "name_fa": "برد داگ (چهار دست و پا، دست و پای مخالف)",
+   "name_en": "Bird Dog",
+   "other_names": [
+    "Bird Dog",
+    "Quadruped Opposite Arm and Leg Raise",
+    "Quadruped Contralateral Raise",
+    "بردداگ"
+   ],
+   "group": "فیله کمر",
+   "equipment": "وزن بدن",
+   "image": "L06",
+   "primary": [
+    "erectors",
+    "glutes"
+   ],
+   "secondary": [
+    "obliques",
+    "hams",
+    "front_delt"
+   ],
+   "note": "حرکت کم‌فشار برای ستون فقرات؛ هر تکرار چند ثانیه در بالا نگه داشته شود و سمت‌ها عوض شوند."
   }
  ],
  "search": {
